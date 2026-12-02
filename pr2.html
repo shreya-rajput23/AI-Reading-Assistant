@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Progress | AI Reading Assistant</title>
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f7ecd6;
+
+            color: #241b16;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(
+                930px,
+                calc(100% - 40px)
+            );
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            height: 56px;
+
+            background: #fffaf0;
+
+            border-bottom:
+                1px solid #dbc59d;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 28px;
+        }
+
+
+        .logo-area {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .logo {
+            width: 29px;
+            height: 29px;
+
+            background: #f4b92f;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 15px;
+        }
+
+
+        .logo-text {
+            font-size: 15px;
+
+            font-weight: 700;
+        }
+
+
+.nav-links {
+            display: flex;
+
+            gap: 24px;
+
+            align-items: center;
+        }
+
+
+
+        a {
+	    text-decoration: none;
+	    color: var(--medium-brown);
+	    font-size: 14px;
+	    font-weight: 600;
+	}
+
+
+	a:hover {
+	    color: var(--dark-yellow);
+	}
+	
+
+	a.active {
+	    color: var(--dark-brown);
+	}
+
+
+        .profile {
+            width: 28px;
+            height: 28px;
+
+            border-radius: 50%;
+
+            background: #422b1d;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 11px;
+
+            border:
+                2px solid #e6bd70;
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page {
+            padding:
+                28px 0 50px;
+        }
+
+
+        .page-header {
+            margin-bottom: 18px;
+        }
+
+
+        .page-header h1 {
+            font-size: 23px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .page-header p {
+            font-size: 11px;
+
+            color: #76583d;
+        }
+
+
+        /* =====================================================
+           COMMON CARD
+        ===================================================== */
+
+        .card {
+            background: #fffaf0;
+
+            border:
+                1px solid #dec79e;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 1px 2px
+                rgba(65, 40, 15, 0.03);
+        }
+
+
+        .card-title {
+            font-size: 13px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .card-title .icon {
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           STATISTICS
+        ===================================================== */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 10px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .stat-card {
+            min-height: 94px;
+
+            padding: 17px;
+        }
+
+
+        .stat-icon {
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .stat-number {
+            font-size: 18px;
+
+            font-weight: 700;
+
+            margin-bottom: 3px;
+        }
+
+
+        .stat-label {
+            color: #76583d;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+           AI STUDY COACH
+        ===================================================== */
+
+        .ai-coach {
+            padding: 19px;
+
+            margin-bottom: 17px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fffaf0 0%,
+                    #fff7e7 55%,
+                    #fff3d9 100%
+                );
+
+            border-color: #e2c487;
+        }
+
+
+        .ai-header {
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .ai-title-area {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+        }
+
+
+        .ai-icon {
+            width: 34px;
+            height: 34px;
+
+            flex-shrink: 0;
+
+            border-radius: 10px;
+
+            background: #f7c84b;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+
+        .ai-title {
+            font-size: 15px;
+
+            font-weight: 700;
+
+            margin-bottom: 4px;
+        }
+
+
+        .ai-subtitle {
+            color: #795c42;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+        }
+
+
+        .ai-status {
+            font-size: 9px;
+
+            color: #80684f;
+
+            background: #f2e6d0;
+
+            border:
+                1px solid #ddc9a6;
+
+            padding:
+                5px 8px;
+
+            border-radius: 20px;
+
+            white-space: nowrap;
+        }
+
+
+        .ai-empty-state {
+            background: #f3e8d2;
+
+            border-radius: 10px;
+
+            min-height: 125px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+
+        .ai-empty-icon {
+            font-size: 25px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .ai-empty-state h3 {
+            font-size: 11px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .ai-empty-state p {
+            max-width: 570px;
+
+            color: #80684f;
+
+            font-size: 9px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           OVERALL PROGRESS
+        ===================================================== */
+
+        .progress-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.55fr 1fr;
+
+            gap: 10px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .progress-card,
+        .activity-card {
+            min-height: 186px;
+
+            padding: 19px;
+        }
+
+
+        .progress-content {
+            display: flex;
+
+            align-items: center;
+
+            gap: 19px;
+        }
+
+
+        .progress-circle {
+            width: 108px;
+            height: 108px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background:
+                conic-gradient(
+                    #eadfc8 0deg,
+                    #eadfc8 360deg
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        .progress-circle::after {
+            content: "";
+
+            position: absolute;
+
+            width: 79px;
+            height: 79px;
+
+            border-radius: 50%;
+
+            background: #fffaf0;
+        }
+
+
+        .progress-circle-content {
+            position: relative;
+
+            z-index: 1;
+
+            text-align: center;
+        }
+
+
+        .progress-percent {
+            font-size: 19px;
+
+            font-weight: 700;
+        }
+
+
+        .progress-small {
+            font-size: 8px;
+
+            color: #76583d;
+        }
+
+
+        .progress-message h3 {
+            font-size: 12px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .progress-message p {
+            font-size: 9px;
+
+            color: #76583d;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+        .empty-state {
+            background: #eee0c3;
+
+            border-radius: 9px;
+
+            min-height: 118px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+
+        .empty-icon {
+            font-size: 22px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .empty-state strong {
+            font-size: 10px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .empty-state span {
+            font-size: 8px;
+
+            color: #80684f;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           STUDY CALENDAR
+        ===================================================== */
+
+        .calendar-card {
+            padding: 19px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .calendar-header {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 17px;
+        }
+
+
+        .calendar-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        .calendar-month {
+            font-size: 12px;
+
+            font-weight: 700;
+
+            min-width: 110px;
+
+            text-align: center;
+        }
+
+
+        .calendar-navigation {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        .calendar-navigation button {
+            width: 27px;
+            height: 27px;
+
+            border:
+                1px solid #dfc99f;
+
+            background: #fffdf7;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            color: #63462e;
+        }
+
+
+        .calendar-navigation button:hover {
+            background: #f4e7d1;
+        }
+
+
+        .calendar-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, 1fr);
+
+            gap: 5px;
+        }
+
+
+        .day-name {
+            text-align: center;
+
+            font-size: 8px;
+
+            color: #80684f;
+
+            padding-bottom: 5px;
+        }
+
+
+        .day {
+            min-height: 44px;
+
+            border-radius: 6px;
+
+            padding: 5px;
+
+            position: relative;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+        }
+
+
+        .day:hover {
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 3px 8px
+                rgba(75, 47, 31, 0.12);
+        }
+
+
+        .day-number {
+            font-size: 8px;
+
+            color: #76583d;
+        }
+
+
+        .day.today {
+            outline:
+                2px solid #c9911c;
+
+            outline-offset: -2px;
+        }
+
+
+        /* =====================================================
+           BROWN STUDY LEVELS
+
+           0 = No study
+           1 = 1–2 hours
+           2 = 2–3 hours
+           3 = 3–4 hours
+           4 = 4+ hours
+        ===================================================== */
+
+        .study-level-0 {
+            background: #f3eadb;
+
+            color: #80684f;
+        }
+
+
+        .study-level-1 {
+            background: #e5d2b3;
+
+            color: #5f432c;
+        }
+
+
+        .study-level-2 {
+            background: #c9aa7d;
+
+            color: #422d1d;
+        }
+
+
+        .study-level-3 {
+            background: #936b45;
+
+            color: #fffaf0;
+        }
+
+
+        .study-level-4 {
+            background: #4a2f1f;
+
+            color: #fffaf0;
+        }
+
+
+        .study-level-3 .day-number,
+        .study-level-4 .day-number {
+            color: #fffaf0;
+        }
+
+
+        /* =====================================================
+           CALENDAR LEGEND
+        ===================================================== */
+
+        .calendar-legend {
+            margin-top: 15px;
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 8px;
+
+            color: #725a43;
+
+            flex-wrap: wrap;
+        }
+
+
+        .legend-box {
+            width: 13px;
+            height: 13px;
+
+            border-radius: 3px;
+        }
+
+
+        .legend-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 3px;
+        }
+
+
+        /* =====================================================
+           CALENDAR TOOLTIP
+        ===================================================== */
+
+        .tooltip {
+            position: fixed;
+
+            background: #302219;
+
+            color: white;
+
+            padding:
+                9px 11px;
+
+            border-radius: 7px;
+
+            font-size: 9px;
+
+            pointer-events: none;
+
+            opacity: 0;
+
+            transform:
+                translateY(4px);
+
+            transition:
+                opacity 0.12s ease;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,0.18);
+
+            min-width: 135px;
+        }
+
+
+        .tooltip.show {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        .tooltip strong {
+            display: block;
+
+            margin-bottom: 5px;
+        }
+
+
+        .tooltip div {
+            color: #e7d9c2;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           POINTS & BADGES
+        ===================================================== */
+
+        .badges-card {
+            padding: 28px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .badges-main-header h2 {
+            font-size: 23px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .points-summary {
+            display: flex;
+
+            align-items: center;
+
+            gap: 24px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .points-number {
+            font-size: 62px;
+
+            line-height: 1;
+
+            font-weight: 700;
+
+            color: #c9911c;
+        }
+
+
+        .points-description h3 {
+            font-size: 23px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .points-description p {
+            font-size: 14px;
+
+            color: #825a3d;
+        }
+
+
+        .badges {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .badge {
+            min-height: 128px;
+
+            background: #f3ead8;
+
+            border-radius: 17px;
+
+            padding: 17px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            transition:
+                transform 0.15s ease;
+        }
+
+
+        .badge:hover {
+            transform:
+                translateY(-2px);
+        }
+
+
+        .badge-icon {
+            font-size: 36px;
+
+            margin-bottom: 7px;
+
+            filter:
+                grayscale(1);
+
+            opacity: 0.5;
+        }
+
+
+        .badge h3 {
+            font-size: 14px;
+
+            color: #80684f;
+
+            margin-bottom: 5px;
+        }
+
+
+        .badge p {
+            font-size: 11px;
+
+            color: #b7a389;
+        }
+
+
+        /* Locked badge */
+
+        .badge.locked {
+            opacity: 0.75;
+        }
+
+
+        /* Earned badge */
+
+        .badge.earned {
+            background: #f1dfbd;
+
+            opacity: 1;
+        }
+
+
+        .badge.earned .badge-icon {
+            filter: none;
+
+            opacity: 1;
+        }
+
+
+        .badge.earned h3 {
+            color: #4b321f;
+        }
+
+
+        .badge.earned p {
+            color: #8b623d;
+        }
+
+
+        /* =====================================================
+           SUBJECT PERFORMANCE
+        ===================================================== */
+
+        .subject-card {
+            padding: 19px;
+
+            margin-bottom: 17px;
+        }
+
+
+        /* =====================================================
+           TOPICS
+        ===================================================== */
+
+        .topic-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+        }
+
+
+        .topic-card {
+            padding: 19px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .progress-content {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .badges {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .container {
+                width:
+                    min(
+                        100% - 24px,
+                        930px
+                    );
+            }
+
+
+            .navbar {
+                padding: 0 14px;
+            }
+
+
+            .badges {
+                grid-template-columns: 1fr;
+            }
+
+
+            .calendar-grid {
+                gap: 3px;
+            }
+
+
+            .day {
+                min-height: 36px;
+            }
+
+
+            .calendar-legend {
+                justify-content:
+                    flex-start;
+            }
+
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .points-summary {
+                align-items: flex-start;
+            }
+
+
+            .points-number {
+                font-size: 50px;
+            }
+
+
+            .points-description h3 {
+                font-size: 18px;
+            }
+
+
+            .points-description p {
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav class="navbar">
+
+    <div class="logo-area">
+
+        <div class="logo">
+            📖
+        </div>
+
+        <div class="logo-text">
+            AI Reading Assistant
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Dashboard
+        </a>
+
+        <a href="My_Books.html">
+            My Books
+        </a>
+
+        <a href="Study_planner.html">
+            Study Planner
+        </a>
+
+        <a href="Flashcards.html">
+            Flashcards
+        </a>
+
+        <a href="Quizzes.html">
+            Quizzes
+        </a>
+
+        <a
+            href="#"
+            class="active">
+            Progress
+        </a>
+
+    </div>
+
+
+    <div class="profile">
+        S
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     MAIN PAGE
+========================================================= -->
+
+<main class="page">
+
+<div class="container">
+
+
+    <!-- =====================================================
+         PAGE HEADER
+    ===================================================== -->
+
+    <header class="page-header">
+
+        <h1>
+            See How Far You've Come ✨
+        </h1>
+
+        <p>
+            Your progress is built from what you actually
+            revise and the quizzes you actually take.
+        </p>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         STATISTICS
+    ===================================================== -->
+
+    <section class="stats">
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <div
+                class="stat-number"
+                id="flashcardsRevised">
+                0
+            </div>
+
+            <div class="stat-label">
+                Flashcards Revised
+            </div>
+
+        </div>
+
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon">
+                ❓
+            </div>
+
+            <div
+                class="stat-number"
+                id="quizzesTaken">
+                0
+            </div>
+
+            <div class="stat-label">
+                Quizzes Taken
+            </div>
+
+        </div>
+
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon">
+                🏆
+            </div>
+
+            <div
+                class="stat-number"
+                id="averageScore">
+                —
+            </div>
+
+            <div class="stat-label">
+                Average Quiz Score
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         AI STUDY COACH
+    ===================================================== -->
+
+    <section class="card ai-coach">
+
+
+        <div class="ai-header">
+
+
+            <div class="ai-title-area">
+
+                <div class="ai-icon">
+                    ✨
+                </div>
+
+
+                <div>
+
+                    <div class="ai-title">
+                        Your AI Study Coach
+                    </div>
+
+                    <div class="ai-subtitle">
+                        Personalized suggestions based on your
+                        study activity, quiz performance and
+                        revision history.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="ai-status"
+                id="aiStatus">
+
+                Waiting for activity
+
+            </div>
+
+
+        </div>
+
+
+
+        <div
+            class="ai-empty-state"
+            id="aiContent">
+
+            <div class="ai-empty-icon">
+                ✨
+            </div>
+
+            <h3>
+                Your personalized recommendations
+                will appear here
+            </h3>
+
+            <p>
+                Complete some quizzes, revise flashcards,
+                or finish a Focus Mode session and your
+                AI Study Coach will identify subjects and
+                topics that need more attention.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         OVERALL PROGRESS + RECENT ACTIVITY
+    ===================================================== -->
+
+    <section class="progress-grid">
+
+
+        <!-- Overall Progress -->
+
+        <div class="card progress-card">
+
+            <div class="card-title">
+
+                <span class="icon">
+                    🎯
+                </span>
+
+                Overall Learning Progress
+
+            </div>
+
+
+            <div class="progress-content">
+
+
+                <div
+                    class="progress-circle"
+                    id="progressCircle">
+
+
+                    <div class="progress-circle-content">
+
+                        <div
+                            class="progress-percent"
+                            id="progressPercent">
+
+                            0%
+
+                        </div>
+
+
+                        <div class="progress-small">
+                            Overall
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="progress-message">
+
+                    <h3>
+                        Your journey starts here!
+                    </h3>
+
+                    <p>
+                        Start revising flashcards or take
+                        a quiz. Your progress will appear
+                        here automatically.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Recent Activity -->
+
+        <div class="card activity-card">
+
+            <div class="card-title">
+
+                <span class="icon">
+                    🕘
+                </span>
+
+                Recent Activity
+
+            </div>
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🕘
+                </div>
+
+                <strong>
+                    No activity yet
+                </strong>
+
+                <span>
+                    Your flashcard and quiz activity
+                    will appear here.
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         STUDY CALENDAR
+    ===================================================== -->
+
+    <section class="card calendar-card">
+
+
+        <div class="calendar-header">
+
+
+            <div class="calendar-title">
+
+                <span>
+                    📅
+                </span>
+
+                Study Consistency
+
+            </div>
+
+
+
+            <div class="calendar-navigation">
+
+                <button
+                    onclick="previousMonth()"
+                    aria-label="Previous month">
+
+                    ‹
+
+                </button>
+
+
+                <div
+                    class="calendar-month"
+                    id="calendarMonth">
+
+                </div>
+
+
+                <button
+                    onclick="nextMonth()"
+                    aria-label="Next month">
+
+                    ›
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div
+            class="calendar-grid"
+            id="calendarGrid">
+
+        </div>
+
+
+
+        <div class="calendar-legend">
+
+
+            <span>
+                Study time:
+            </span>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box study-level-0">
+                </span>
+
+                None
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box study-level-1">
+                </span>
+
+                1–2 hrs
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box study-level-2">
+                </span>
+
+                2–3 hrs
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box study-level-3">
+                </span>
+
+                3–4 hrs
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box study-level-4">
+                </span>
+
+                4+ hrs
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         POINTS & BADGES
+    ===================================================== -->
+
+    <section class="card badges-card">
+
+
+        <div class="badges-main-header">
+
+            <h2>
+                Points & Badges
+            </h2>
+
+        </div>
+
+
+
+        <div class="points-summary">
+
+
+            <div
+                class="points-number"
+                id="focusPoints">
+
+                0
+
+            </div>
+
+
+            <div class="points-description">
+
+                <h3>
+                    Focus Points
+                </h3>
+
+                <p>
+                    Points are awarded ONLY when
+                    Focus Mode is completed.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div
+            class="badges"
+            id="badgesContainer">
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SUBJECT PERFORMANCE
+    ===================================================== -->
+
+    <section class="card subject-card">
+
+
+        <div class="card-title">
+
+            <span class="icon">
+                📊
+            </span>
+
+            Subject-wise Performance
+
+        </div>
+
+
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📊
+            </div>
+
+            <strong>
+                No subject data yet
+            </strong>
+
+            <span>
+                Take a quiz or revise flashcards from
+                a subject to see your performance analysis.
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         STRONG TOPICS + TOPICS TO IMPROVE
+    ===================================================== -->
+
+    <section class="topic-grid">
+
+
+        <!-- Strong Topics -->
+
+        <div class="card topic-card">
+
+
+            <div class="card-title">
+
+                <span class="icon">
+                    🟢
+                </span>
+
+                Strong Topics
+
+            </div>
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🌱
+                </div>
+
+                <strong>
+                    Nothing here yet
+                </strong>
+
+                <span>
+                    Strong topics will appear after
+                    you complete quizzes.
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- Topics To Improve -->
+
+        <div class="card topic-card">
+
+
+            <div class="card-title">
+
+                <span class="icon">
+                    🟠
+                </span>
+
+                Topics to Improve
+
+            </div>
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🎯
+                </div>
+
+                <strong>
+                    Nothing here yet
+                </strong>
+
+                <span>
+                    Topics needing work will appear
+                    after you complete quizzes.
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+</main>
+
+
+
+<!-- =========================================================
+     CALENDAR TOOLTIP
+========================================================= -->
+
+<div
+    class="tooltip"
+    id="tooltip">
+</div>
+
+
+
+<script>
+
+
+/* =========================================================
+   USER PROGRESS DATA
+=========================================================
+
+   IMPORTANT:
+
+   This object intentionally starts EMPTY.
+
+   Your backend/database can eventually populate
+   this object with the user's actual activity.
+
+========================================================= */
+
+const userProgress = {
+
+    flashcardsRevised: 0,
+
+    quizzesTaken: 0,
+
+    averageQuizScore: null,
+
+    overallProgress: 0,
+
+    focusPoints: 0
+
+};
+
+
+
+/* =========================================================
+   STUDY DATA
+=========================================================
+
+   IMPORTANT:
+
+   There is NO DEMO DATA here.
+
+   Each date can eventually look like:
+
+   "2026-08-30": {
+       hours: 4.5,
+       flashcards: 32,
+       quizzes: 2
+   }
+
+   The calendar automatically converts hours
+   into the appropriate brown intensity.
+
+========================================================= */
+
+const studyData = {};
+
+
+
+/* =========================================================
+   BADGES
+=========================================================
+
+   These are the exact six badges from your design.
+
+   Starter    = 50 points
+   Reader     = 150 points
+   Focused    = 300 points
+   Consistent = 500 points
+   Scholar    = 750 points
+   Master     = 1000 points
+
+========================================================= */
+
+const badges = [
+
+    {
+        icon: "🌱",
+        name: "Starter",
+        points: 50
+    },
+
+    {
+        icon: "📖",
+        name: "Reader",
+        points: 150
+    },
+
+    {
+        icon: "🎯",
+        name: "Focused",
+        points: 300
+    },
+
+    {
+        icon: "🔥",
+        name: "Consistent",
+        points: 500
+    },
+
+    {
+        icon: "🏆",
+        name: "Scholar",
+        points: 750
+    },
+
+    {
+        icon: "👑",
+        name: "Master",
+        points: 1000
+    }
+
+];
+
+
+
+/* =========================================================
+   CURRENT CALENDAR DATE
+========================================================= */
+
+const today = new Date();
+
+let currentMonth =
+    today.getMonth();
+
+let currentYear =
+    today.getFullYear();
+
+
+
+/* =========================================================
+   INITIALIZE PAGE
+========================================================= */
+
+function initializePage() {
+
+    updateStatistics();
+
+    updateProgress();
+
+    renderCalendar();
+
+    renderBadges();
+
+    updateAI();
+
+}
+
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+function updateStatistics() {
+
+    document.getElementById(
+        "flashcardsRevised"
+    ).innerText =
+        userProgress.flashcardsRevised;
+
+
+    document.getElementById(
+        "quizzesTaken"
+    ).innerText =
+        userProgress.quizzesTaken;
+
+
+    document.getElementById(
+        "averageScore"
+    ).innerText =
+        userProgress.averageQuizScore === null
+            ? "—"
+            : userProgress.averageQuizScore + "%";
+
+}
+
+
+
+/* =========================================================
+   OVERALL PROGRESS
+========================================================= */
+
+function updateProgress() {
+
+    const progress =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                userProgress.overallProgress
+            )
+        );
+
+
+    document.getElementById(
+        "progressPercent"
+    ).innerText =
+        progress + "%";
+
+
+    const circle =
+        document.getElementById(
+            "progressCircle"
+        );
+
+
+    const degrees =
+        progress * 3.6;
+
+
+    circle.style.background =
+        `
+        conic-gradient(
+            #b98228 0deg,
+            #b98228 ${degrees}deg,
+            #eadfc8 ${degrees}deg,
+            #eadfc8 360deg
+        )
+        `;
+
+}
+
+
+
+/* =========================================================
+   AI STUDY COACH
+=========================================================
+
+   The AI stays empty when the user has no activity.
+
+   Once actual data is available, this function can
+   display personalized recommendations returned
+   from your AI/backend.
+
+========================================================= */
+
+function updateAI() {
+
+    const hasActivity =
+        userProgress.flashcardsRevised > 0 ||
+        userProgress.quizzesTaken > 0 ||
+        userProgress.focusPoints > 0 ||
+        Object.keys(studyData).length > 0;
+
+
+    const aiContent =
+        document.getElementById(
+            "aiContent"
+        );
+
+
+    const aiStatus =
+        document.getElementById(
+            "aiStatus"
+        );
+
+
+    if (!hasActivity) {
+
+        aiStatus.innerText =
+            "Waiting for activity";
+
+
+        aiContent.innerHTML = `
+
+            <div class="ai-empty-icon">
+                ✨
+            </div>
+
+            <h3>
+                Your personalized recommendations
+                will appear here
+            </h3>
+
+            <p>
+                Complete some quizzes, revise flashcards,
+                or finish a Focus Mode session and your
+                AI Study Coach will identify subjects and
+                topics that need more attention.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    /*
+       When actual activity exists, this is where
+       your AI-generated recommendations should appear.
+
+       Example structure:
+
+       aiContent.innerHTML = `
+           ...
+       `;
+    */
+
+    aiStatus.innerText =
+        "Analyzing your progress";
+
+
+}
+
+
+
+/* =========================================================
+   CALENDAR
+========================================================= */
+
+function renderCalendar() {
+
+    const grid =
+        document.getElementById(
+            "calendarGrid"
+        );
+
+
+    const monthLabel =
+        document.getElementById(
+            "calendarMonth"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    const monthNames = [
+
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+
+    ];
+
+
+    monthLabel.innerText =
+        `${monthNames[currentMonth]} ${currentYear}`;
+
+
+
+    /* -----------------------------------------------------
+       DAY NAMES
+    ----------------------------------------------------- */
+
+    const dayNames = [
+
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+
+    ];
+
+
+    dayNames.forEach(day => {
+
+        const element =
+            document.createElement(
+                "div"
+            );
+
+
+        element.className =
+            "day-name";
+
+
+        element.innerText =
+            day;
+
+
+        grid.appendChild(
+            element
+        );
+
+    });
+
+
+
+    /* -----------------------------------------------------
+       FIRST DAY OF MONTH
+    ----------------------------------------------------- */
+
+    let firstDay =
+        new Date(
+            currentYear,
+            currentMonth,
+            1
+        ).getDay();
+
+
+    /*
+       JavaScript:
+
+       Sunday = 0
+       Monday = 1
+
+       Convert to:
+
+       Monday = 0
+       Sunday = 6
+    */
+
+    firstDay =
+        firstDay === 0
+            ? 6
+            : firstDay - 1;
+
+
+
+    /* -----------------------------------------------------
+       NUMBER OF DAYS
+    ----------------------------------------------------- */
+
+    const daysInMonth =
+        new Date(
+            currentYear,
+            currentMonth + 1,
+            0
+        ).getDate();
+
+
+
+    /* -----------------------------------------------------
+       EMPTY CELLS
+    ----------------------------------------------------- */
+
+    for (
+        let i = 0;
+        i < firstDay;
+        i++
+    ) {
+
+        const blank =
+            document.createElement(
+                "div"
+            );
+
+
+        grid.appendChild(
+            blank
+        );
+
+    }
+
+
+
+    /* -----------------------------------------------------
+       DAYS
+    ----------------------------------------------------- */
+
+    for (
+        let day = 1;
+        day <= daysInMonth;
+        day++
+    ) {
+
+
+        const cell =
+            document.createElement(
+                "div"
+            );
+
+
+        const dateKey =
+            `${currentYear}-${String(
+                currentMonth + 1
+            ).padStart(2, "0")}-${String(
+                day
+            ).padStart(2, "0")}`;
+
+
+
+        /*
+           If there is no activity for this date,
+           create a completely empty study record.
+        */
+
+        const data =
+            studyData[dateKey] || {
+
+                hours: 0,
+
+                flashcards: 0,
+
+                quizzes: 0
+
+            };
+
+
+
+        const level =
+            getStudyLevel(
+                data.hours
+            );
+
+
+        cell.className =
+            `day study-level-${level}`;
+
+
+
+        /* -------------------------------------------------
+           DAY NUMBER
+        ------------------------------------------------- */
+
+        cell.innerHTML = `
+
+            <div class="day-number">
+                ${day}
+            </div>
+
+        `;
+
+
+
+        /* -------------------------------------------------
+           TODAY
+        ------------------------------------------------- */
+
+        if (
+
+            day === today.getDate() &&
+
+            currentMonth === today.getMonth() &&
+
+            currentYear === today.getFullYear()
+
+        ) {
+
+            cell.classList.add(
+                "today"
+            );
+
+        }
+
+
+
+        /* -------------------------------------------------
+           TOOLTIP
+        ------------------------------------------------- */
+
+        cell.addEventListener(
+            "mouseenter",
+            event => {
+
+                showTooltip(
+                    event,
+                    dateKey,
+                    data
+                );
+
+            }
+        );
+
+
+        cell.addEventListener(
+            "mousemove",
+            moveTooltip
+        );
+
+
+        cell.addEventListener(
+            "mouseleave",
+            hideTooltip
+        );
+
+
+
+        grid.appendChild(
+            cell
+        );
+
+    }
+
+}
+
+
+
+/* =========================================================
+   CONVERT STUDY HOURS INTO CALENDAR LEVEL
+=========================================================
+
+   0       = no study
+   1–2     = light
+   2–3     = moderate
+   3–4     = hard
+   4+      = fully focused
+
+========================================================= */
+
+function getStudyLevel(hours) {
+
+    if (hours <= 0) {
+        return 0;
+    }
+
+    if (hours < 2) {
+        return 1;
+    }
+
+    if (hours < 3) {
+        return 2;
+    }
+
+    if (hours < 4) {
+        return 3;
+    }
+
+    return 4;
+
+}
+
+
+
+/* =========================================================
+   TOOLTIP
+========================================================= */
+
+const tooltip =
+    document.getElementById(
+        "tooltip"
+    );
+
+
+
+function showTooltip(
+    event,
+    date,
+    data
+) {
+
+    tooltip.innerHTML = `
+
+        <strong>
+            ${formatDate(date)}
+        </strong>
+
+        <div>
+            ⏱ Study time:
+            ${formatHours(data.hours)}
+        </div>
+
+        <div>
+            📚 Flashcards:
+            ${data.flashcards}
+        </div>
+
+        <div>
+            📝 Quizzes:
+            ${data.quizzes}
+        </div>
+
+    `;
+
+
+    tooltip.classList.add(
+        "show"
+    );
+
+
+    moveTooltip(event);
+
+}
+
+
+
+function moveTooltip(event) {
+
+    tooltip.style.left =
+        (
+            event.clientX + 12
+        ) + "px";
+
+
+    tooltip.style.top =
+        (
+            event.clientY + 12
+        ) + "px";
+
+}
+
+
+
+function hideTooltip() {
+
+    tooltip.classList.remove(
+        "show"
+    );
+
+}
+
+
+
+/* =========================================================
+   FORMAT HOURS
+========================================================= */
+
+function formatHours(hours) {
+
+    if (!hours || hours <= 0) {
+        return "0m";
+    }
+
+
+    const totalMinutes =
+        Math.round(
+            hours * 60
+        );
+
+
+    const h =
+        Math.floor(
+            totalMinutes / 60
+        );
+
+
+    const m =
+        totalMinutes % 60;
+
+
+    if (h === 0) {
+        return `${m}m`;
+    }
+
+
+    if (m === 0) {
+        return `${h}h`;
+    }
+
+
+    return `${h}h ${m}m`;
+
+}
+
+
+
+/* =========================================================
+   FORMAT DATE
+========================================================= */
+
+function formatDate(
+    dateString
+) {
+
+    const date =
+        new Date(
+            dateString + "T00:00:00"
+        );
+
+
+    return date.toLocaleDateString(
+        "en-US",
+        {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   CALENDAR NAVIGATION
+========================================================= */
+
+function previousMonth() {
+
+    currentMonth--;
+
+
+    if (currentMonth < 0) {
+
+        currentMonth = 11;
+
+        currentYear--;
+
+    }
+
+
+    renderCalendar();
+
+}
+
+
+
+function nextMonth() {
+
+    currentMonth++;
+
+
+    if (currentMonth > 11) {
+
+        currentMonth = 0;
+
+        currentYear++;
+
+    }
+
+
+    renderCalendar();
+
+}
+
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+function renderBadges() {
+
+    const container =
+        document.getElementById(
+            "badgesContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    const points =
+        userProgress.focusPoints;
+
+
+    document.getElementById(
+        "focusPoints"
+    ).innerText =
+        points;
+
+
+
+    badges.forEach(
+        badge => {
+
+
+            const earned =
+                points >= badge.points;
+
+
+            const element =
+                document.createElement(
+                    "div"
+                );
+
+
+            element.className =
+                earned
+                    ? "badge earned"
+                    : "badge locked";
+
+
+            element.innerHTML = `
+
+                <div class="badge-icon">
+                    ${badge.icon}
+                </div>
+
+                <h3>
+                    ${badge.name}
+                </h3>
+
+                <p>
+                    ${badge.points} points
+                </p>
+
+            `;
+
+
+            container.appendChild(
+                element
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   START PAGE
+========================================================= */
+
+initializePage();
+
+
+</script>
+
+
+</body>
+
+</html>

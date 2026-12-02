@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress | AI Reading Assistant</title>
+<style>
+:root{
+ --beige-bg:#F5EBD7;--light-beige:#FFF9EC;--beige:#EADCC1;
+ --yellow:#E8B83E;--light-yellow:#F7E6A8;--dark-yellow:#C99624;
+ --brown:#5A3E2B;--dark-brown:#3D281C;--medium-brown:#8A6548;--border:#DCC8A5;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--beige-bg);color:var(--brown)}
+.navbar{height:75px;background:var(--light-beige);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:bold;color:var(--dark-brown)}
+.logo-icon{width:43px;height:43px;background:var(--yellow);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.nav-links{display:flex;gap:30px}.nav-links a{text-decoration:none;color:var(--medium-brown);font-size:14px;font-weight:600}.nav-links a:hover,.nav-links .active{color:var(--dark-brown)}
+.profile-circle{width:42px;height:42px;border-radius:50%;background:var(--brown);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;border:3px solid var(--light-yellow)}
+.main{max-width:1450px;margin:auto;padding:35px 45px 60px}
+.page-header{margin-bottom:28px}.page-header h1{font-size:32px;color:var(--dark-brown);margin-bottom:7px}.page-header p{color:var(--medium-brown);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}
+.stat{background:var(--light-beige);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 4px 12px rgba(80,50,20,.05)}
+.stat-icon{font-size:23px;margin-bottom:10px}.stat-number{font-size:28px;font-weight:bold;color:var(--dark-brown)}.stat-label{font-size:12px;color:var(--medium-brown);margin-top:4px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:25px;margin-bottom:25px}.card{background:var(--light-beige);border:1px solid var(--border);border-radius:18px;padding:25px;box-shadow:0 4px 12px rgba(80,50,20,.05)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.card-header h2{font-size:19px;color:var(--dark-brown)}
+.overall{display:flex;align-items:center;gap:28px}.circle{width:155px;height:155px;border-radius:50%;background:conic-gradient(var(--beige) 0 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.circle-inner{width:118px;height:118px;border-radius:50%;background:var(--light-beige);display:flex;flex-direction:column;align-items:center;justify-content:center}.circle-inner strong{font-size:29px;color:var(--dark-brown)}.circle-inner span{font-size:10px;color:var(--medium-brown);margin-top:3px}
+.overall-text h3{font-size:18px;color:var(--dark-brown);margin-bottom:8px}.overall-text p{font-size:12px;color:var(--medium-brown);line-height:1.6}
+.activity-list,.subject-list,.topic-list{display:flex;flex-direction:column;gap:12px}
+.activity{display:flex;align-items:center;gap:12px;padding:13px;background:var(--beige);border-radius:12px}.activity-icon{width:40px;height:40px;border-radius:10px;background:var(--light-yellow);display:flex;align-items:center;justify-content:center;font-size:20px}.activity-info{flex:1}.activity-info h3{font-size:13px;color:var(--dark-brown);margin-bottom:4px}.activity-info p{font-size:10px;color:var(--medium-brown)}.score{font-size:13px;font-weight:bold;color:var(--dark-brown)}
+.subject{background:var(--beige);border-radius:14px;padding:16px}.subject-top{display:flex;justify-content:space-between;margin-bottom:10px}.subject-name{font-size:14px;font-weight:bold;color:var(--dark-brown)}.subject-score{font-size:13px;font-weight:bold}.bar{height:8px;background:var(--light-beige);border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--yellow);border-radius:10px}.subject-meta{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--medium-brown);margin-top:7px}.strong{color:#6B8E5B}.weak{color:#B86B55}
+.analysis{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:25px}.topic{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--beige);border-radius:10px}.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.dot.strong{background:#6B8E5B}.dot.weak{background:#B86B55}.topic-name{flex:1;font-size:12px}.topic-percent{font-size:11px;font-weight:bold}
+.empty{padding:38px 20px;text-align:center;background:var(--beige);border-radius:14px;color:var(--medium-brown)}.empty .empty-icon{font-size:34px;margin-bottom:10px}.empty h3{color:var(--dark-brown);font-size:16px;margin-bottom:6px}.empty p{font-size:12px;line-height:1.5}
+.hidden{display:none!important}
+.reset{margin-top:25px;border:1px solid var(--border);background:transparent;color:var(--medium-brown);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:11px}
+@media(max-width:1000px){.grid,.analysis{grid-template-columns:1fr}}@media(max-width:700px){.navbar{padding:0 20px}.nav-links{display:none}.main{padding:25px 20px}.stats{grid-template-columns:1fr}.overall{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+ <div class="logo"><div class="logo-icon">📖</div>AI Reading Assistant</div>
+ <div class="nav-links">
+  <a href="Dashboard.html">Dashboard</a>
+  <a href="My_Books.html">My Books</a>
+  <a href="Study_Planner.html">Study Planner</a>
+  <a href="Flashcards.html">Flashcards</a>
+  <a href="Quizzes.html">Quizzes</a>
+  <a href="Progress.html" class="active">Progress</a>
+ </div>
+ <div class="profile-circle">S</div>
+</nav>
+
+<main class="main">
+ <div class="page-header">
+  <h1>See How Far You've Come ✨</h1>
+  <p>Your progress is built from what you actually revise and the quizzes you actually take.</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">🃏</div><div class="stat-number" id="flashcardsRevised">0</div><div class="stat-label">Flashcards Revised</div></div>
+  <div class="stat"><div class="stat-icon">❓</div><div class="stat-number" id="quizzesTaken">0</div><div class="stat-label">Quizzes Taken</div></div>
+  <div class="stat"><div class="stat-icon">🏆</div><div class="stat-number" id="averageScore">—</div><div class="stat-label">Average Quiz Score</div></div>
+ </div>
+
+ <div class="grid">
+  <section class="card">
+   <div class="card-header"><h2>🎯 Overall Learning Progress</h2></div>
+   <div class="overall">
+    <div class="circle" id="overallCircle"><div class="circle-inner"><strong id="overallPercent">0%</strong><span>Overall</span></div></div>
+    <div class="overall-text"><h3 id="progressTitle">Your journey starts here!</h3><p id="progressMessage">Start revising flashcards or take a quiz. Your progress will appear here automatically.</p></div>
+   </div>
+  </section>
+
+  <section class="card">
+   <div class="card-header"><h2>🕘 Recent Activity</h2></div>
+   <div id="activityList"></div>
+  </section>
+ </div>
+
+ <section class="card">
+  <div class="card-header"><h2>📚 Subject-wise Performance</h2></div>
+  <div id="subjectList"></div>
+ </section>
+
+ <div class="analysis">
+  <section class="card"><div class="card-header"><h2>🟢 Strong Topics</h2></div><div id="strongTopics"></div></section>
+  <section class="card"><div class="card-header"><h2>🟠 Topics to Improve</h2></div><div id="weakTopics"></div></section>
+ </div>
+
+ <button class="reset" onclick="resetProgress()">Reset demo progress</button>
+</main>
+
+<script>
+/*
+  SHARED DATA
+  The Flashcards page and this page communicate through localStorage.
+  The values stay on the user's browser, so refreshing the page does not
+  create fake activity.
+
+  Later, replace localStorage with your database/API.
+*/
+
+const STORAGE_KEY = "aiReadingAssistantProgress";
+
+function getProgress(){
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if(!saved){
+    return {
+      flashcardsRevised: 0,
+      quizzes: [],
+      activities: [],
+      subjects: {}
+    };
+  }
+
+  try{
+    return JSON.parse(saved);
+  }catch(error){
+    return {flashcardsRevised:0,quizzes:[],activities:[],subjects:{}};
+  }
+}
+
+function saveProgress(data){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+/* Call this from the Flashcards page whenever a card is actually revised. */
+function recordFlashcardRevision(subject="Unknown"){
+  const data = getProgress();
+  data.flashcardsRevised++;
+
+  if(!data.subjects[subject]){
+    data.subjects[subject] = {quizScores:[],cardsRevised:0};
+  }
+  data.subjects[subject].cardsRevised++;
+
+  data.activities.unshift({
+    type:"flashcard",
+    subject,
+    text:"Flashcards revised",
+    value:"1 card",
+    time:new Date().toLocaleString()
+  });
+
+  data.activities = data.activities.slice(0,10);
+  saveProgress(data);
+}
+
+/* Call this from your quiz page after a quiz is submitted. */
+function recordQuiz(subject, score, total){
+  const data = getProgress();
+
+  const percentage = Math.round((score / total) * 100);
+
+  data.quizzes.push({
+    subject,
+    score,
+    total,
+    percentage,
+    time:new Date().toLocaleString()
+  });
+
+  if(!data.subjects[subject]){
+    data.subjects[subject] = {quizScores:[],cardsRevised:0};
+  }
+
+  data.subjects[subject].quizScores.push(percentage);
+
+  data.activities.unshift({
+    type:"quiz",
+    subject,
+    text:subject + " Quiz",
+    value:score + "/" + total,
+    time:new Date().toLocaleString()
+  });
+
+  data.activities = data.activities.slice(0,10);
+  saveProgress(data);
+}
+
+function average(numbers){
+  if(!numbers.length) return null;
+  return Math.round(numbers.reduce((a,b)=>a+b,0)/numbers.length);
+}
+
+function render(){
+  const data = getProgress();
+
+  document.getElementById("flashcardsRevised").textContent =
+    data.flashcardsRevised;
+
+  document.getElementById("quizzesTaken").textContent =
+    data.quizzes.length;
+
+  const allScores = data.quizzes.map(q=>q.percentage);
+  const avg = average(allScores);
+
+  document.getElementById("averageScore").textContent =
+    avg === null ? "—" : avg + "%";
+
+  /*
+    Overall progress only becomes non-zero after real activity.
+    For the prototype we calculate it from quiz performance + revision.
+  */
+  let overall = 0;
+
+  if(data.flashcardsRevised > 0 || data.quizzes.length > 0){
+    const quizPart = avg === null ? 0 : avg;
+    const revisionPart = Math.min(data.flashcardsRevised,100);
+    overall = avg === null
+      ? revisionPart
+      : Math.round((quizPart + revisionPart) / 2);
+  }
+
+  document.getElementById("overallPercent").textContent = overall + "%";
+
+  document.getElementById("overallCircle").style.background =
+    `conic-gradient(var(--yellow) 0 ${overall}%, var(--beige) ${overall}% 100%)`;
+
+  if(overall === 0){
+    document.getElementById("progressTitle").textContent =
+      "Your journey starts here!";
+    document.getElementById("progressMessage").textContent =
+      "Start revising flashcards or take a quiz. Your progress will appear here automatically.";
+  }else{
+    document.getElementById("progressTitle").textContent =
+      "Keep going! You're building momentum.";
+    document.getElementById("progressMessage").textContent =
+      "This progress is based on your actual flashcard revisions and quiz results.";
+  }
+
+  renderActivities(data);
+  renderSubjects(data);
+}
+
+function renderActivities(data){
+  const box = document.getElementById("activityList");
+
+  if(data.activities.length === 0){
+    box.innerHTML = emptyState("🕘","No activity yet","Your flashcard and quiz activity will appear here.");
+    return;
+  }
+
+  box.innerHTML = `<div class="activity-list">${
+    data.activities.slice(0,5).map(a=>`
+      <div class="activity">
+        <div class="activity-icon">${a.type==="quiz"?"❓":"🃏"}</div>
+        <div class="activity-info">
+          <h3>${escapeHTML(a.text)}</h3>
+          <p>${escapeHTML(a.subject)} • ${escapeHTML(a.time)}</p>
+        </div>
+        <div class="score">${escapeHTML(a.value)}</div>
+      </div>
+    `).join("")
+  }</div>`;
+}
+
+function renderSubjects(data){
+  const subjectBox = document.getElementById("subjectList");
+  const subjects = Object.entries(data.subjects);
+
+  if(subjects.length === 0){
+    subjectBox.innerHTML = emptyState("📚","No subject data yet","Take a quiz or revise flashcards from a subject to see its analysis.");
+    document.getElementById("strongTopics").innerHTML =
+      emptyState("🌱","Nothing here yet","Strong topics will appear after you complete some quizzes.");
+    document.getElementById("weakTopics").innerHTML =
+      emptyState("🎯","Nothing here yet","Topics needing work will appear after you complete some quizzes.");
+    return;
+  }
+
+  subjectBox.innerHTML = `<div class="subject-list">${
+    subjects.map(([name,s])=>{
+      const avg = average(s.quizScores);
+      const score = avg === null ? 0 : avg;
+      const label = avg === null ? "No quiz yet" : avg + "%";
+      return `
+      <div class="subject">
+        <div class="subject-top">
+          <span class="subject-name">${escapeHTML(name)}</span>
+          <span class="subject-score">${label}</span>
+        </div>
+        <div class="bar"><div class="fill" style="width:${score}%"></div></div>
+        <div class="subject-meta">
+          <span>🃏 ${s.cardsRevised} cards revised</span>
+          <span>❓ ${s.quizScores.length} quizzes</span>
+        </div>
+      </div>`;
+    }).join("")
+  }</div>`;
+
+  const strong = [];
+  const weak = [];
+
+  subjects.forEach(([name,s])=>{
+    const avg = average(s.quizScores);
+    if(avg !== null){
+      if(avg >= 75) strong.push({name,score:avg});
+      if(avg < 60) weak.push({name,score:avg});
+    }
+  });
+
+  document.getElementById("strongTopics").innerHTML =
+    strong.length
+      ? `<div class="topic-list">${strong.map(x=>`<div class="topic"><span class="dot strong"></span><span class="topic-name">${escapeHTML(x.name)}</span><span class="topic-percent strong">${x.score}%</span></div>`).join("")}</div>`
+      : emptyState("🌱","No strong subjects yet","Keep taking quizzes and your strongest subjects will appear here.");
+
+  document.getElementById("weakTopics").innerHTML =
+    weak.length
+      ? `<div class="topic-list">${weak.map(x=>`<div class="topic"><span class="dot weak"></span><span class="topic-name">${escapeHTML(x.name)}</span><span class="topic-percent weak">${x.score}%</span></div>`).join("")}</div>`
+      : emptyState("✨","No weak subjects yet","You don't have enough quiz data to identify weak subjects yet.");
+}
+
+function emptyState(icon,title,message){
+  return `<div class="empty"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${message}</p></div>`;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,m=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[m]));
+}
+
+function resetProgress(){
+  localStorage.removeItem(STORAGE_KEY);
+  render();
+}
+
+/* Update if another page changes the shared data. */
+window.addEventListener("storage",render);
+
+render();
+</script>
+</body>
+</html>

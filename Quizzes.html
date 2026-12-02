@@ -1,0 +1,2950 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quizzes | AI Reading Assistant</title>
+
+<style>
+
+/* =====================================================
+   THEME
+===================================================== */
+
+:root {
+
+    --beige-bg: #F5EBD7;
+    --light-beige: #FFF9EC;
+    --beige: #EADCC1;
+
+    --yellow: #E8B83E;
+    --light-yellow: #F7E6A8;
+    --dark-yellow: #C99624;
+
+    --brown: #5A3E2B;
+    --dark-brown: #3D281C;
+    --medium-brown: #8A6548;
+
+    --border: #DCC8A5;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+body {
+
+    background: var(--beige-bg);
+
+    color: var(--brown);
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+
+    height: 75px;
+
+    background: var(--light-beige);
+
+    border-bottom:
+        1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 40px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: var(--dark-brown);
+
+}
+
+
+.logo-icon {
+
+    width: 43px;
+    height: 43px;
+
+    background: var(--yellow);
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: var(--medium-brown);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.nav-links a:hover {
+
+    color: var(--dark-yellow);
+
+}
+
+
+.nav-links .active {
+
+    color: var(--dark-brown);
+
+}
+
+
+.profile-circle {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: var(--brown);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: bold;
+
+    border: 3px solid var(--light-yellow);
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding:
+        38px 45px 70px;
+
+}
+
+
+.page-header {
+
+    margin-bottom: 30px;
+
+}
+
+
+.page-header h1 {
+
+    font-size: 32px;
+
+    color: var(--dark-brown);
+
+    margin-bottom: 7px;
+
+}
+
+
+.page-header p {
+
+    color: var(--medium-brown);
+
+    font-size: 15px;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.quiz-hero {
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--light-yellow),
+            #F3DF9D
+        );
+
+    border:
+        1px solid #DFC477;
+
+    border-radius: 20px;
+
+    padding: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.hero-content {
+
+    max-width: 720px;
+
+}
+
+
+.hero-content h2 {
+
+    color: var(--dark-brown);
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.hero-content p {
+
+    color: #735437;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+
+.hero-icon {
+
+    width: 95px;
+    height: 95px;
+
+    background: var(--brown);
+
+    color: var(--light-yellow);
+
+    border-radius: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 48px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.main-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 1fr;
+
+    gap: 25px;
+
+}
+
+
+.card {
+
+    background:
+        var(--light-beige);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 4px 12px
+        rgba(80, 50, 20, 0.05);
+
+}
+
+
+.card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.card-header h2 {
+
+    color: var(--dark-brown);
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================================
+   BOOK SOURCE
+===================================================== */
+
+.source-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+}
+
+
+.source-option {
+
+    border:
+        1px solid var(--border);
+
+    background:
+        var(--beige);
+
+    border-radius: 13px;
+
+    padding: 18px 10px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.source-option:hover {
+
+    background:
+        var(--light-yellow);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.source-option.selected {
+
+    background:
+        var(--light-yellow);
+
+    border:
+        2px solid
+        var(--dark-yellow);
+
+}
+
+
+.source-icon {
+
+    font-size: 28px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.source-option h3 {
+
+    font-size: 12px;
+
+    color: var(--brown);
+
+    margin-bottom: 4px;
+
+}
+
+
+.source-option p {
+
+    font-size: 10px;
+
+    color: var(--medium-brown);
+
+}
+
+
+/* =====================================================
+   UPLOAD
+===================================================== */
+
+.upload-area {
+
+    display: none;
+
+    margin-top: 17px;
+
+    border:
+        2px dashed
+        #D2B56D;
+
+    border-radius: 13px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background:
+        #FBF2DE;
+
+}
+
+
+.upload-area.show {
+
+    display: block;
+
+}
+
+
+.upload-area input {
+
+    display: none;
+
+}
+
+
+.upload-label {
+
+    display: inline-block;
+
+    background:
+        var(--brown);
+
+    color: white;
+
+    padding:
+        10px 18px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    font-size: 12px;
+
+}
+
+
+.file-name {
+
+    margin-top: 10px;
+
+    color:
+        var(--medium-brown);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   MY BOOKS
+===================================================== */
+
+.book-select-area {
+
+    display: none;
+
+    margin-top: 17px;
+
+}
+
+
+.book-select-area.show {
+
+    display: block;
+
+}
+
+
+select,
+input {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        var(--light-beige);
+
+    border-radius: 9px;
+
+    color: var(--brown);
+
+    outline: none;
+
+}
+
+
+label {
+
+    display: block;
+
+    color: var(--brown);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+
+}
+
+
+/* =====================================================
+   SCAN
+===================================================== */
+
+.scan-area {
+
+    display: none;
+
+    margin-top: 17px;
+
+    padding: 25px;
+
+    border-radius: 13px;
+
+    background:
+        #FBF2DE;
+
+    text-align: center;
+
+    border:
+        2px dashed
+        #D2B56D;
+
+}
+
+
+.scan-area.show {
+
+    display: block;
+
+}
+
+
+.scan-icon {
+
+    font-size: 35px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.scan-area p {
+
+    color: var(--medium-brown);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+.scan-button {
+
+    margin-top: 14px;
+
+    border: none;
+
+    background: var(--brown);
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 9px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
+   QUIZ SETTINGS
+===================================================== */
+
+.settings-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+
+}
+
+
+.setting {
+
+    margin-bottom: 3px;
+
+}
+
+
+.generate-button {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 14px;
+
+    border: none;
+
+    background: var(--brown);
+
+    color: white;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+
+.generate-button:hover {
+
+    background:
+        var(--dark-brown);
+
+}
+
+
+/* =====================================================
+   INFO CARD
+===================================================== */
+
+.info-card {
+
+    background:
+        var(--light-yellow);
+
+    border:
+        1px solid #DFC477;
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+}
+
+
+.info-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.info-icon {
+
+    width: 42px;
+    height: 42px;
+
+    background:
+        var(--brown);
+
+    color:
+        var(--light-yellow);
+
+    border-radius: 11px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+
+}
+
+
+.info-title h2 {
+
+    color:
+        var(--dark-brown);
+
+    font-size: 18px;
+
+}
+
+
+.info-card ul {
+
+    padding-left: 19px;
+
+}
+
+
+.info-card li {
+
+    color:
+        #735437;
+
+    font-size: 12px;
+
+    margin-bottom: 10px;
+
+    line-height: 1.4;
+
+}
+
+
+/* =====================================================
+   HOW IT WORKS
+===================================================== */
+
+.steps {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+
+}
+
+
+.step {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.step-number {
+
+    width: 31px;
+    height: 31px;
+
+    border-radius: 50%;
+
+    background:
+        var(--yellow);
+
+    color:
+        var(--dark-brown);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: bold;
+
+    font-size: 12px;
+
+    flex-shrink: 0;
+
+}
+
+
+.step-text h3 {
+
+    color:
+        var(--brown);
+
+    font-size: 13px;
+
+    margin-bottom: 3px;
+
+}
+
+
+.step-text p {
+
+    color:
+        var(--medium-brown);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   GENERATED QUIZ
+===================================================== */
+
+.quiz-section {
+
+    display: none;
+
+    margin-top: 25px;
+
+}
+
+
+.quiz-section.show {
+
+    display: block;
+
+}
+
+
+.quiz-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.quiz-title h2 {
+
+    color: var(--dark-brown);
+
+    font-size: 20px;
+
+}
+
+
+.quiz-title p {
+
+    color: var(--medium-brown);
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+
+
+.quiz-progress {
+
+    background:
+        var(--beige);
+
+    border-radius: 20px;
+
+    padding: 8px 13px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+
+.question-box {
+
+    background:
+        var(--beige);
+
+    border-radius: 15px;
+
+    padding: 22px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.question-number {
+
+    color:
+        var(--dark-yellow);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+
+}
+
+
+.question-box h3 {
+
+    color:
+        var(--dark-brown);
+
+    font-size: 17px;
+
+    line-height: 1.5;
+
+}
+
+
+.options {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+}
+
+
+.option {
+
+    border:
+        1px solid var(--border);
+
+    background:
+        var(--light-beige);
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    color: var(--brown);
+
+    font-size: 12px;
+
+}
+
+
+.option:hover {
+
+    background:
+        var(--light-yellow);
+
+}
+
+
+.option.selected {
+
+    border:
+        2px solid
+        var(--dark-yellow);
+
+    background:
+        var(--light-yellow);
+
+}
+
+
+.quiz-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.quiz-buttons button {
+
+    padding: 11px 17px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+
+.next-button {
+
+    background:
+        var(--brown);
+
+    color: white;
+
+}
+
+
+.restart-button {
+
+    background:
+        var(--yellow);
+
+    color:
+        var(--dark-brown);
+
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+.result-section {
+
+    display: none;
+
+    margin-top: 25px;
+
+}
+
+
+.result-section.show {
+
+    display: block;
+
+}
+
+
+.result {
+
+    text-align: center;
+
+    padding: 30px;
+
+    background:
+        var(--light-yellow);
+
+    border:
+        1px solid #DFC477;
+
+    border-radius: 18px;
+
+}
+
+
+.result-icon {
+
+    font-size: 45px;
+
+}
+
+
+.result h2 {
+
+    color:
+        var(--dark-brown);
+
+    margin: 10px 0;
+
+}
+
+
+.score {
+
+    font-size: 42px;
+
+    color:
+        var(--dark-yellow);
+
+    font-weight: bold;
+
+}
+
+
+.result p {
+
+    color:
+        var(--medium-brown);
+
+    font-size: 12px;
+
+    margin-top: 7px;
+
+}
+
+
+.result-buttons {
+
+    margin-top: 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+}
+
+
+.result-buttons button {
+
+    border: none;
+
+    padding: 11px 17px;
+
+    border-radius: 9px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+.retake {
+
+    background:
+        var(--brown);
+
+    color: white;
+
+}
+
+
+.new-quiz {
+
+    background:
+        var(--yellow);
+
+    color:
+        var(--dark-brown);
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width: 900px) {
+
+    .main-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media(max-width: 700px) {
+
+    .navbar {
+
+        padding: 0 20px;
+
+    }
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+    .main {
+
+        padding:
+            25px 20px 50px;
+
+    }
+
+    .quiz-hero {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .hero-icon {
+
+        display: none;
+
+    }
+
+    .source-options {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .settings-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .options {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            📖
+        </div>
+
+        AI Reading Assistant
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Dashboard
+        </a>
+
+        <a href="My_Books.html">
+            My Books
+        </a>
+
+        <a href="Study_planner.html">
+            Study Planner
+        </a>
+
+       	<a href="Quizzes.html" class="active">
+            Quizzes
+        </a>
+
+    </div>
+
+
+    <div class="profile-circle">
+        S
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+<div class="page-header">
+
+    <h1>
+        AI Quizzes
+    </h1>
+
+    <p>
+        Upload a book, scan a page, or choose one from
+        My Books — and let AI create a quiz for you.
+    </p>
+
+</div>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="quiz-hero">
+
+    <div class="hero-content">
+
+        <h2>
+            🧠 Test Your Understanding
+        </h2>
+
+        <p>
+
+            Your quizzes are generated from the
+            actual content you are studying.
+
+            Choose a book and topic, customise
+            your quiz, and challenge yourself.
+
+        </p>
+
+    </div>
+
+
+    <div class="hero-icon">
+        ❓
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN GRID
+===================================================== -->
+
+<div class="main-grid">
+
+
+<!-- =====================================================
+     LEFT
+===================================================== -->
+
+<div>
+
+
+<section class="card">
+
+    <div class="card-header">
+
+        <h2>
+            📚 Choose Your Book
+        </h2>
+
+    </div>
+
+
+    <div class="source-options">
+
+
+        <div
+            class="source-option"
+            onclick="selectSource('upload', this)">
+
+            <div class="source-icon">
+                📤
+            </div>
+
+            <h3>
+                Upload Book
+            </h3>
+
+            <p>
+                Upload PDF or document
+            </p>
+
+        </div>
+
+
+
+        <div
+            class="source-option"
+            onclick="selectSource('scan', this)">
+
+            <div class="source-icon">
+                📷
+            </div>
+
+            <h3>
+                Scan Book
+            </h3>
+
+            <p>
+                Scan pages using camera
+            </p>
+
+        </div>
+
+
+
+        <div
+            class="source-option"
+            onclick="selectSource('books', this)">
+
+            <div class="source-icon">
+                📖
+            </div>
+
+            <h3>
+                My Books
+            </h3>
+
+            <p>
+                Choose an existing book
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- UPLOAD -->
+
+    <div
+        class="upload-area"
+        id="uploadArea">
+
+        <div style="font-size:30px;">
+            📄
+        </div>
+
+        <p style="
+            margin:10px 0;
+            color:#8A6548;
+            font-size:12px;
+        ">
+
+            Upload the book you want
+            the AI to use.
+
+        </p>
+
+        <label
+            class="upload-label"
+            for="bookFile">
+
+            Choose Book
+
+        </label>
+
+        <input
+            type="file"
+            id="bookFile"
+            accept=".pdf,.txt,.doc,.docx"
+            onchange="showFileName()">
+
+        <div
+            class="file-name"
+            id="fileName">
+
+            No file selected
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SCAN -->
+
+    <div
+        class="scan-area"
+        id="scanArea">
+
+        <div class="scan-icon">
+            📷
+        </div>
+
+        <p>
+
+            Scan the page or chapter you
+            want to use for quiz generation.
+
+        </p>
+
+        <button
+            class="scan-button"
+            onclick="startScan()">
+
+            Start Scanning
+
+        </button>
+
+        <p
+            id="scanStatus"
+            style="margin-top:10px;">
+
+        </p>
+
+    </div>
+
+
+
+    <!-- MY BOOKS -->
+
+    <div
+        class="book-select-area"
+        id="bookArea">
+
+        <label>
+            Select a Book
+        </label>
+
+        <select id="bookSelect">
+
+            <option value="">
+                -- Select a book --
+            </option>
+
+            <option>
+                Database Management System
+            </option>
+
+            <option>
+                Computer Networks
+            </option>
+
+            <option>
+                C++ Programming
+            </option>
+
+            <option>
+                Mathematics
+            </option>
+
+        </select>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUIZ SETTINGS
+===================================================== -->
+
+<section class="card" style="margin-top:25px;">
+
+    <div class="card-header">
+
+        <h2>
+            ⚙️ Quiz Settings
+        </h2>
+
+    </div>
+
+
+    <div class="settings-grid">
+
+
+        <div class="setting">
+
+            <label>
+                Chapter / Topic
+            </label>
+
+            <select id="topic">
+
+                <option value="">
+                    Entire Book
+                </option>
+
+                <option>
+                    Chapter 1
+                </option>
+
+                <option>
+                    Chapter 2
+                </option>
+
+                <option>
+                    Chapter 3
+                </option>
+
+                <option>
+                    Chapter 4
+                </option>
+
+                <option>
+                    Important Topics
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="setting">
+
+            <label>
+                Difficulty
+            </label>
+
+            <select id="difficulty">
+
+                <option>
+                    Easy
+                </option>
+
+                <option selected>
+                    Medium
+                </option>
+
+                <option>
+                    Hard
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="setting">
+
+            <label>
+                Number of Questions
+            </label>
+
+            <select id="questionCount">
+
+                <option>
+                    5
+                </option>
+
+                <option selected>
+                    10
+                </option>
+
+                <option>
+                    15
+                </option>
+
+                <option>
+                    20
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="setting">
+
+            <label>
+                Question Type
+            </label>
+
+            <select id="questionType">
+
+                <option>
+                    Multiple Choice
+                </option>
+
+                <option>
+                    True / False
+                </option>
+
+                <option>
+                    Fill in the Blanks
+                </option>
+
+                <option>
+                    Mixed
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="setting">
+
+            <label>
+                Time Limit
+            </label>
+
+            <select id="timeLimit">
+
+                <option>
+                    No Timer
+                </option>
+
+                <option>
+                    5 Minutes
+                </option>
+
+                <option selected>
+                    10 Minutes
+                </option>
+
+                <option>
+                    15 Minutes
+                </option>
+
+                <option>
+                    20 Minutes
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="setting">
+
+            <label>
+                Target Score
+            </label>
+
+            <select id="targetScore">
+
+                <option>
+                    60%
+                </option>
+
+                <option selected>
+                    70%
+                </option>
+
+                <option>
+                    80%
+                </option>
+
+                <option>
+                    90%
+                </option>
+
+                <option>
+                    100%
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+
+    <button
+        class="generate-button"
+        onclick="generateQuiz()">
+
+        ✨ Generate Quiz with AI
+
+    </button>
+
+</section>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     RIGHT
+===================================================== -->
+
+<div>
+
+
+<section class="info-card">
+
+    <div class="info-title">
+
+        <div class="info-icon">
+            ✨
+        </div>
+
+        <h2>
+            AI Quiz Features
+        </h2>
+
+    </div>
+
+
+    <ul>
+
+        <li>
+            Questions are generated from
+            your selected book content.
+        </li>
+
+        <li>
+            Choose a specific chapter
+            or topic.
+        </li>
+
+        <li>
+            Adjust difficulty according
+            to your preparation.
+        </li>
+
+        <li>
+            Select the number and type
+            of questions.
+        </li>
+
+        <li>
+            Optional timer for exam-style
+            practice.
+        </li>
+
+        <li>
+            AI can identify your weak
+            topics after the quiz.
+        </li>
+
+    </ul>
+
+</section>
+
+
+
+<section class="card" style="margin-top:25px;">
+
+    <div class="card-header">
+
+        <h2>
+            🚀 How It Works
+        </h2>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-number">
+                1
+            </div>
+
+            <div class="step-text">
+
+                <h3>
+                    Choose Your Material
+                </h3>
+
+                <p>
+                    Upload, scan, or select
+                    a book.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-number">
+                2
+            </div>
+
+            <div class="step-text">
+
+                <h3>
+                    Select Topic
+                </h3>
+
+                <p>
+                    Choose the chapter or
+                    topic you want to test.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-number">
+                3
+            </div>
+
+            <div class="step-text">
+
+                <h3>
+                    Customise
+                </h3>
+
+                <p>
+                    Set difficulty, questions,
+                    type and timer.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-number">
+                4
+            </div>
+
+            <div class="step-text">
+
+                <h3>
+                    AI Generates Quiz
+                </h3>
+
+                <p>
+                    Questions are created
+                    from your material.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-number">
+                5
+            </div>
+
+            <div class="step-text">
+
+                <h3>
+                    Analyse Your Result
+                </h3>
+
+                <p>
+                    See your score and
+                    improvement areas.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+     GENERATED QUIZ
+===================================================== -->
+
+<section
+    class="quiz-section"
+    id="quizSection">
+
+
+<div class="card">
+
+
+    <div class="quiz-top">
+
+        <div class="quiz-title">
+
+            <h2 id="generatedTitle">
+                AI Generated Quiz
+            </h2>
+
+            <p id="generatedDetails">
+                Your quiz is ready.
+            </p>
+
+        </div>
+
+
+        <div
+            class="quiz-progress"
+            id="quizProgress">
+
+            Question 1 / 5
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="question-box"
+        id="questionBox">
+
+    </div>
+
+
+    <div class="quiz-buttons">
+
+        <button
+            class="next-button"
+            onclick="nextQuestion()">
+
+            Next Question →
+
+        </button>
+
+
+        <button
+            class="restart-button"
+            onclick="generateQuiz()">
+
+            🔄 Generate Again
+
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<section
+    class="result-section"
+    id="resultSection">
+
+
+<div class="result">
+
+    <div class="result-icon">
+        🎉
+    </div>
+
+    <h2>
+        Quiz Completed!
+    </h2>
+
+
+    <div
+        class="score"
+        id="finalScore">
+
+        0%
+
+    </div>
+
+
+    <p id="resultMessage">
+
+        Great effort!
+
+    </p>
+
+
+    <div class="result-buttons">
+
+        <button
+            class="retake"
+            onclick="retakeQuiz()">
+
+            🔄 Retake Quiz
+
+        </button>
+
+
+        <button
+            class="new-quiz"
+            onclick="newQuiz()">
+
+            ✨ Create New Quiz
+
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+
+<script>
+
+/* =====================================================
+   SOURCE SELECTION
+===================================================== */
+
+function selectSource(
+    source,
+    element
+) {
+
+    document
+        .querySelectorAll(
+            ".source-option"
+        )
+        .forEach(
+            item =>
+                item.classList.remove(
+                    "selected"
+                )
+        );
+
+
+    element.classList.add(
+        "selected"
+    );
+
+
+    document
+        .getElementById(
+            "uploadArea"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "scanArea"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "bookArea"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    if (
+        source === "upload"
+    ) {
+
+        document
+            .getElementById(
+                "uploadArea"
+            )
+            .classList.add(
+                "show"
+            );
+
+    }
+
+
+    if (
+        source === "scan"
+    ) {
+
+        document
+            .getElementById(
+                "scanArea"
+            )
+            .classList.add(
+                "show"
+            );
+
+    }
+
+
+    if (
+        source === "books"
+    ) {
+
+        document
+            .getElementById(
+                "bookArea"
+            )
+            .classList.add(
+                "show"
+            );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   FILE UPLOAD
+===================================================== */
+
+function showFileName() {
+
+    const file =
+        document
+            .getElementById(
+                "bookFile"
+            )
+            .files[0];
+
+
+    if (
+        file
+    ) {
+
+        document
+            .getElementById(
+                "fileName"
+            )
+            .innerText =
+
+            "Selected: " +
+            file.name;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SCANNING DEMO
+===================================================== */
+
+function startScan() {
+
+    const status =
+        document
+            .getElementById(
+                "scanStatus"
+            );
+
+
+    status.innerText =
+        "📷 Camera scanning feature ready for backend integration.";
+
+}
+
+
+
+/* =====================================================
+   QUIZ DATA
+===================================================== */
+
+const demoQuestions = [
+
+    {
+        question:
+            "What is the primary purpose of a database management system?",
+
+        options: [
+
+            "To manage and organise data",
+
+            "To design websites",
+
+            "To create computer hardware",
+
+            "To edit images"
+
+        ],
+
+        answer: 0
+
+    },
+
+
+    {
+        question:
+            "Which of the following is an example of a database model?",
+
+        options: [
+
+            "Relational model",
+
+            "Graphic model",
+
+            "Animation model",
+
+            "Audio model"
+
+        ],
+
+        answer: 0
+
+    },
+
+
+    {
+        question:
+            "Which key uniquely identifies a record in a relational table?",
+
+        options: [
+
+            "Foreign Key",
+
+            "Primary Key",
+
+            "Secondary Key",
+
+            "Duplicate Key"
+
+        ],
+
+        answer: 1
+
+    },
+
+
+    {
+        question:
+            "What does SQL stand for?",
+
+        options: [
+
+            "Structured Query Language",
+
+            "Simple Question Language",
+
+            "System Query Logic",
+
+            "Structured Question List"
+
+        ],
+
+        answer: 0
+
+    },
+
+
+    {
+        question:
+            "Which SQL clause is generally used to filter rows?",
+
+        options: [
+
+            "ORDER BY",
+
+            "GROUP BY",
+
+            "WHERE",
+
+            "SELECT"
+
+        ],
+
+        answer: 2
+
+    }
+
+];
+
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let selectedAnswer = null;
+
+
+/* =====================================================
+   GENERATE QUIZ
+===================================================== */
+
+function generateQuiz() {
+
+    const selectedBook =
+        document
+            .getElementById(
+                "bookSelect"
+            )
+            .value;
+
+
+    const uploadFile =
+        document
+            .getElementById(
+                "bookFile"
+            )
+            .files[0];
+
+
+    const sourceSelected =
+        document
+            .querySelector(
+                ".source-option.selected"
+            );
+
+
+    if (
+        !sourceSelected
+    ) {
+
+        alert(
+            "Please choose a book source first."
+        );
+
+        return;
+
+    }
+
+
+    const sourceText =
+        sourceSelected
+            .querySelector("h3")
+            .innerText;
+
+
+    if (
+
+        sourceText ===
+        "Upload Book" &&
+
+        !uploadFile
+
+    ) {
+
+        alert(
+            "Please upload a book first."
+        );
+
+        return;
+
+    }
+
+
+    if (
+
+        sourceText ===
+        "My Books" &&
+
+        !selectedBook
+
+    ) {
+
+        alert(
+            "Please select a book from My Books."
+        );
+
+        return;
+
+    }
+
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    selectedAnswer = null;
+
+
+    document
+        .getElementById(
+            "resultSection"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "quizSection"
+        )
+        .classList.add(
+            "show"
+        );
+
+
+    const difficulty =
+        document
+            .getElementById(
+                "difficulty"
+            )
+            .value;
+
+
+    const topic =
+        document
+            .getElementById(
+                "topic"
+            )
+            .value;
+
+
+    document
+        .getElementById(
+            "generatedDetails"
+        )
+        .innerText =
+
+        `${difficulty} • ${topic || "Entire Book"} • AI Generated`;
+
+
+    document
+        .getElementById(
+            "quizSection"
+        )
+        .scrollIntoView({
+            behavior:
+                "smooth"
+        });
+
+
+    displayQuestion();
+
+}
+
+
+
+/* =====================================================
+   DISPLAY QUESTION
+===================================================== */
+
+function displayQuestion() {
+
+    const question =
+        demoQuestions[
+            currentQuestion
+        ];
+
+
+    document
+        .getElementById(
+            "quizProgress"
+        )
+        .innerText =
+
+        `Question ${currentQuestion + 1} / ${demoQuestions.length}`;
+
+
+    const box =
+        document
+            .getElementById(
+                "questionBox"
+            );
+
+
+    selectedAnswer = null;
+
+
+    box.innerHTML = `
+
+        <div class="question-number">
+
+            QUESTION ${currentQuestion + 1}
+
+        </div>
+
+
+        <h3>
+
+            ${question.question}
+
+        </h3>
+
+
+        <div class="options">
+
+            ${question.options
+                .map(
+                    (option, index) => `
+
+                        <div
+                            class="option"
+                            onclick="selectAnswer(${index}, this)">
+
+                            ${String.fromCharCode(65 + index)}.
+                            ${option}
+
+                        </div>
+
+                    `
+                )
+                .join("")}
+
+        </div>
+
+    `;
+
+}
+
+
+
+/* =====================================================
+   SELECT ANSWER
+===================================================== */
+
+function selectAnswer(
+    index,
+    element
+) {
+
+    selectedAnswer =
+        index;
+
+
+    document
+        .querySelectorAll(
+            ".option"
+        )
+        .forEach(
+            option =>
+                option.classList.remove(
+                    "selected"
+                )
+        );
+
+
+    element.classList.add(
+        "selected"
+    );
+
+}
+
+
+
+/* =====================================================
+   NEXT QUESTION
+===================================================== */
+
+function nextQuestion() {
+
+    if (
+        selectedAnswer === null
+    ) {
+
+        alert(
+            "Please select an answer first."
+        );
+
+        return;
+
+    }
+
+
+    if (
+
+        selectedAnswer ===
+        demoQuestions[
+            currentQuestion
+        ].answer
+
+    ) {
+
+        score++;
+
+    }
+
+
+    currentQuestion++;
+
+
+    if (
+        currentQuestion >=
+        demoQuestions.length
+    ) {
+
+        finishQuiz();
+
+        return;
+
+    }
+
+
+    displayQuestion();
+
+}
+
+
+
+/* =====================================================
+   FINISH QUIZ
+===================================================== */
+
+function finishQuiz() {
+
+    const percentage =
+        Math.round(
+
+            (
+                score /
+                demoQuestions.length
+            ) * 100
+
+        );
+
+
+    document
+        .getElementById(
+            "quizSection"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "resultSection"
+        )
+        .classList.add(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "finalScore"
+        )
+        .innerText =
+        percentage + "%";
+
+
+    let message;
+
+
+    if (
+        percentage >= 90
+    ) {
+
+        message =
+            "Excellent! You have a very strong understanding of the material. 🏆";
+
+    }
+
+    else if (
+        percentage >= 70
+    ) {
+
+        message =
+            "Great job! You are on the right track. Keep revising. 📚";
+
+    }
+
+    else if (
+        percentage >= 50
+    ) {
+
+        message =
+            "Good attempt! Review the weaker topics and try again.";
+
+    }
+
+    else {
+
+        message =
+            "Keep practising! Revisit the chapter and attempt another quiz.";
+
+    }
+
+
+    document
+        .getElementById(
+            "resultMessage"
+        )
+        .innerText =
+        message;
+
+
+    document
+        .getElementById(
+            "resultSection"
+        )
+        .scrollIntoView({
+            behavior:
+                "smooth"
+        });
+
+}
+
+
+
+/* =====================================================
+   RETAKE
+===================================================== */
+
+function retakeQuiz() {
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    selectedAnswer = null;
+
+
+    document
+        .getElementById(
+            "resultSection"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "quizSection"
+        )
+        .classList.add(
+            "show"
+        );
+
+
+    displayQuestion();
+
+
+    document
+        .getElementById(
+            "quizSection"
+        )
+        .scrollIntoView({
+            behavior:
+                "smooth"
+        });
+
+}
+
+
+
+/* =====================================================
+   NEW QUIZ
+===================================================== */
+
+function newQuiz() {
+
+    document
+        .getElementById(
+            "resultSection"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "quizSection"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior:
+            "smooth"
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
+```

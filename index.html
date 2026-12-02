@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AI Reading Assistant </title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        body {
+            background: #f6ecd7;
+            color: #4f321b;
+            min-height: 100vh;
+        }
+
+
+        /* =========================================
+           DASHBOARD
+        ========================================= */
+
+        .dashboard {
+
+            display: grid;
+
+            grid-template-columns:
+                250px
+                1fr
+                290px;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =========================================
+           LEFT SIDEBAR
+        ========================================= */
+
+        .sidebar {
+
+            background: #ead3a5;
+
+            padding: 25px 18px;
+
+            border-right:
+                1px solid #ddc493;
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .logo-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            background: #ffe27d;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 23px;
+
+        }
+
+
+        .logo h2 {
+
+            font-size: 17px;
+
+        }
+
+
+        /* NAVIGATION */
+
+        .nav {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+
+        }
+
+
+        .nav-item {
+
+            padding: 12px 13px;
+
+            border-radius: 9px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-item:hover {
+
+            background: rgba(255,255,255,0.3);
+
+        }
+
+
+        .nav-item.active {
+
+            background: rgba(255,255,255,0.4);
+
+            font-weight: bold;
+
+        }
+
+
+        .nav-icon {
+
+            width: 22px;
+
+            font-size: 17px;
+
+        }
+
+
+        /* =========================================
+           PROGRESS CARD
+        ========================================= */
+
+        .progress-card {
+
+            margin-top: 30px;
+
+            padding: 16px;
+
+            background: rgba(255,255,255,0.35);
+
+            border-radius: 12px;
+
+        }
+
+
+        .progress-card h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .progress-circle {
+    width: 90px;
+    height: 90px;
+    margin: auto;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #b9863b 0deg,
+        #b9863b var(--progress),
+        #e5d8bc var(--progress),
+        #e5d8bc 360deg
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+        .progress-inner {
+
+            width: 68px;
+
+            height: 68px;
+
+            border-radius: 50%;
+
+            background: #f9f1e1;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: bold;
+
+        }
+
+
+        .progress-info {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 14px;
+
+            padding-top: 10px;
+
+            border-top:
+                1px solid #dbc294;
+
+            font-size: 12px;
+
+        }
+
+
+        .progress-info strong {
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           SCAN BUTTON
+        ========================================= */
+
+        .scan-book {
+
+            margin-top: 15px;
+
+            padding: 14px;
+
+            border:
+                1px solid #c99e55;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .scan-book:hover {
+
+            background:
+                rgba(255,255,255,0.25);
+
+        }
+
+
+        .scan-book strong {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            font-size: 13px;
+
+        }
+
+
+        .scan-book small {
+
+            font-size: 11px;
+
+            color: #795b39;
+
+        }
+
+
+/*Links */
+
+	a {
+	    text-decoration: none;
+	    color: var(--medium-brown);
+	    font-size: 14px;
+	    font-weight: 600;
+	}
+
+	a:hover {
+	    color: var(--dark-yellow);
+	}
+
+	a.active {
+	    color: var(--dark-brown);
+	}
+
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main {
+
+            background: #fbf7ee;
+
+            padding: 30px;
+
+            overflow-y: auto;
+
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .welcome h1 {
+
+            font-size: 25px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .welcome p {
+
+            color: #80684a;
+
+            font-size: 14px;
+
+        }
+
+
+        .search {
+
+            position: relative;
+
+            width: 280px;
+
+        }
+
+
+        .search input {
+
+            width: 100%;
+
+            padding: 12px 40px 12px 15px;
+
+            border:
+                1px solid #dec494;
+
+            border-radius: 9px;
+
+            background: #fffdf8;
+
+            outline: none;
+
+        }
+
+
+        .search-icon {
+
+            position: absolute;
+
+            right: 14px;
+
+            top: 10px;
+
+        }
+
+
+        /* =========================================
+           SECTION
+        ========================================= */
+
+        .section-heading {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 19px;
+
+        }
+
+
+        .view-all {
+
+            font-size: 12px;
+
+            color: #795b39;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================================
+           BOOK GRID
+        ========================================= */
+
+        .books {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        /* BOOK CARD */
+
+        .book-card {
+
+            background: #fffdf8;
+
+            border:
+                1px solid #eadfc9;
+
+            border-radius: 11px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            position: relative;
+
+        }
+
+
+        .book-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(95,65,30,0.1);
+
+        }
+
+
+        .book-cover {
+
+            height: 105px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 40px;
+
+            background: #f8e3a5;
+
+        }
+
+
+        .book-details {
+
+            padding: 13px;
+
+        }
+
+
+        .book-details h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 7px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+        }
+
+
+        .book-subject {
+
+            font-size: 11px;
+
+            color: #80684a;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .chapter-count {
+
+            font-size: 11px;
+
+            color: #80684a;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .bar {
+
+            height: 6px;
+
+            background: #eee5d2;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+        }
+
+
+        .bar-fill {
+
+            height: 100%;
+
+            background: #b7863b;
+
+            border-radius: 10px;
+
+        }
+
+
+        .percentage {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 6px;
+
+            font-size: 11px;
+
+        }
+
+
+        .delete-book {
+
+            position: absolute;
+
+            top: 8px;
+
+            right: 8px;
+
+            border: none;
+
+            background: rgba(255,255,255,0.8);
+
+            width: 26px;
+
+            height: 26px;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            display: none;
+
+        }
+
+
+        .book-card:hover .delete-book {
+
+            display: block;
+
+        }
+
+
+        /* =========================================
+           EMPTY LIBRARY
+        ========================================= */
+
+        .empty-library {
+
+            grid-column: 1 / -1;
+
+            text-align: center;
+
+            padding: 55px 20px;
+
+            background: #fffdf8;
+
+            border:
+                1px dashed #c99e55;
+
+            border-radius: 13px;
+
+        }
+
+
+        .empty-icon {
+
+            font-size: 48px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .empty-library h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .empty-library p {
+
+            color: #80684a;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .primary-btn {
+
+            background: #825b2f;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            padding: 11px 20px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .primary-btn:hover {
+
+            background: #694821;
+
+        }
+
+
+        /* =========================================
+           CONTINUE READING
+        ========================================= */
+
+        .continue {
+
+            margin-top: 30px;
+
+            background: #fffdf8;
+
+            border:
+                1px solid #eadfc9;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+        }
+
+
+        .reading-box {
+
+            display: flex;
+
+            gap: 18px;
+
+            align-items: center;
+
+        }
+
+
+        .reading-cover {
+
+            width: 105px;
+
+            height: 125px;
+
+            background: #f8e1a0;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 42px;
+
+        }
+
+
+        .reading-info {
+
+            flex: 1;
+
+        }
+
+
+        .reading-info .subject {
+
+            font-size: 12px;
+
+            color: #80684a;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .reading-info h2 {
+
+            font-size: 19px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .reading-info p {
+
+            font-size: 12px;
+
+            color: #80684a;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .reading-progress {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .reading-progress .bar {
+
+            flex: 1;
+
+        }
+
+
+        .continue-btn {
+
+            margin-top: 14px;
+
+            padding: 9px 16px;
+
+            border: none;
+
+            background: #825b2f;
+
+            color: white;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           RECOMMENDATIONS
+        ========================================= */
+
+        .recommendations {
+
+            margin-top: 30px;
+
+        }
+
+
+        .recommendation-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 13px;
+
+        }
+
+
+        .recommendation {
+
+            background: #fffdf8;
+
+            border:
+                1px solid #eadfc9;
+
+            border-radius: 10px;
+
+            padding: 17px;
+
+        }
+
+
+        .recommendation-icon {
+
+            font-size: 23px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .recommendation h3 {
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .recommendation p {
+
+            font-size: 11px;
+
+            color: #80684a;
+
+            line-height: 1.5;
+
+        }
+
+
+        .recommendation button {
+
+            width: 100%;
+
+            margin-top: 13px;
+
+            padding: 8px;
+
+            background: transparent;
+
+            border:
+                1px solid #ddc89f;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            color: #5b3d20;
+
+        }
+
+
+        /* =========================================
+           RIGHT SIDEBAR
+        ========================================= */
+
+        .right-sidebar {
+
+            background: #fbf7ee;
+
+            border-left:
+                1px solid #eadfc9;
+
+            padding: 25px 17px;
+
+        }
+
+
+        /* PROFILE */
+
+        .profile-card {
+
+            border:
+                1px solid #eadfc9;
+
+            border-radius: 11px;
+
+            padding: 16px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .profile-card h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .profile-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .avatar {
+
+            width: 45px;
+
+            height: 45px;
+
+            background: #d7c7a9;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 21px;
+
+        }
+
+
+        .profile-name {
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+        }
+
+
+        .profile-class {
+
+            font-size: 11px;
+
+            color: #80684a;
+
+            margin-top: 3px;
+
+        }
+
+
+        .profile-stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            text-align: center;
+
+            border-top:
+                1px solid #eadfc9;
+
+            padding-top: 12px;
+
+        }
+
+
+        .profile-stats strong {
+
+            display: block;
+
+            font-size: 15px;
+
+        }
+
+
+        .profile-stats span {
+
+            font-size: 9px;
+
+            color: #80684a;
+
+        }
+
+
+        /* =========================================
+           TOPICS
+        ========================================= */
+
+        .topic-card {
+
+            border:
+                1px solid #eadfc9;
+
+            border-radius: 11px;
+
+            padding: 15px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .topic-title {
+
+            font-size: 13px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .topic-list {
+
+            list-style: none;
+
+        }
+
+
+        .topic-list li {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            font-size: 11px;
+
+            padding: 7px 0;
+
+        }
+
+
+        .green-dot,
+        .orange-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+        }
+
+
+        .green-dot {
+
+            background: #6c9b5b;
+
+        }
+
+
+        .orange-dot {
+
+            background: #e89a31;
+
+        }
+
+
+        /* =========================================
+           AI TOOLS
+        ========================================= */
+
+        .tools {
+
+            border-top:
+                1px solid #eadfc9;
+
+            margin-top: 15px;
+
+            padding-top: 15px;
+
+        }
+
+
+        .tools h2 {
+
+            font-size: 15px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .tool {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 10px;
+
+            border:
+                1px solid #eadfc9;
+
+            background: #fffdf8;
+
+            border-radius: 7px;
+
+            margin-bottom: 6px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .tool:hover {
+
+            background: #f4ead7;
+
+        }
+
+
+        .tool-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================
+           MODAL
+        ========================================= */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(60,40,20,0.4);
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 1000;
+
+        }
+
+
+        .modal-content {
+
+            width: 430px;
+
+            max-width: 90%;
+
+            background: #fbf7ee;
+
+            border-radius: 15px;
+
+            padding: 28px;
+
+            position: relative;
+
+            box-shadow:
+                0 15px 40px
+                rgba(70,45,20,0.25);
+
+        }
+
+
+        .modal-content h2 {
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .modal-subtitle {
+
+            color: #80684a;
+
+            font-size: 12px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .close-btn {
+
+            position: absolute;
+
+            right: 17px;
+
+            top: 13px;
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 24px;
+
+            cursor: pointer;
+
+            color: #6d4b29;
+
+        }
+
+
+        .barcode-btn {
+
+            width: 100%;
+
+            padding: 11px;
+
+            background: #fffdf8;
+
+            border:
+                1px solid #c99e55;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            color: #5b3d20;
+
+            font-weight: bold;
+
+        }
+
+
+        .or {
+
+            text-align: center;
+
+            margin: 15px 0;
+
+            color: #9a805e;
+
+            font-size: 11px;
+
+        }
+
+
+        .modal-content label {
+
+            display: block;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin: 11px 0 5px;
+
+        }
+
+
+        .modal-content input,
+        .modal-content select {
+
+            width: 100%;
+
+            padding: 11px;
+
+            border:
+                1px solid #dec494;
+
+            border-radius: 8px;
+
+            background: #fffdf8;
+
+            outline: none;
+
+        }
+
+
+        .add-book-btn {
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 11px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #825b2f;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1200px) {
+
+            .dashboard {
+
+                grid-template-columns:
+                    220px 1fr;
+
+            }
+
+            .right-sidebar {
+
+                display: none;
+
+            }
+
+            .books {
+
+                grid-template-columns:
+                    repeat(3,1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .dashboard {
+
+                display: block;
+
+            }
+
+            .sidebar {
+
+                display: none;
+
+            }
+
+            .main {
+
+                padding: 20px;
+
+            }
+
+            .header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+
+            }
+
+            .search {
+
+                width: 100%;
+
+            }
+
+            .books {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .books {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .recommendation-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+
+    <!-- =====================================================
+         LEFT SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                📖
+            </div>
+
+            <h2>
+                AI Reading Assistant
+            </h2>
+
+        </div>
+
+
+        <nav class="nav">
+
+            <div class="nav-item active">
+
+                <span class="nav-icon">⌂</span>
+
+                Home
+
+            </div>
+
+
+            <div class="nav-item">
+
+                <span class="nav-icon">📖</span>
+
+                <a href="My_Books.html"> My Books </a>
+
+            </div>
+
+
+            <div class="nav-item">
+
+                <span class="nav-icon">🃏</span>
+
+                <a href="Flashcards.html"> Flashcards </a>
+
+            </div>
+
+
+            <div class="nav-item">
+
+                <span class="nav-icon">❓</span>
+
+                <a href="Quizzes.html"> Quizzes </a>
+
+            </div>
+
+
+            <div class="nav-item">
+
+                <span class="nav-icon">📅</span>
+
+                <a href="Study_planner.html"> Study Planner </a>
+
+            </div>
+
+
+            <div class="nav-item">
+
+                <span class="nav-icon">📊</span>
+
+                <a href="pr2.html"> Progress </a>
+
+            </div>
+
+
+            <div class="nav-item">
+
+                <span class="nav-icon">⚙️</span>
+
+                Settings
+
+            </div>
+
+        </nav>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-card">
+
+            <h3>
+                Your Progress
+            </h3>
+
+
+            <div class="progress-circle">
+
+                <div class="progress-inner"
+                     id="overallProgress">
+
+                    0%
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-info">
+
+                <span>
+                    📚 Books
+                </span>
+
+                <strong id="bookCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="progress-info">
+
+                <span>
+                    ❓ Quizzes
+                </span>
+
+                <strong>
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="progress-info">
+
+                <span>
+                    🔥 Streak
+                </span>
+
+                <strong>
+                    0 days
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCAN -->
+
+        <div class="scan-book"
+             onclick="openBookModal()">
+
+            <strong>
+                📷 Scan Book Barcode
+            </strong>
+
+            <small>
+                Add a new textbook
+            </small>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <header class="header">
+
+
+            <div class="welcome">
+
+                <h1>
+                    Hello! 👋
+                </h1>
+
+                <p>
+                    Let's continue your learning journey.
+                </p>
+
+            </div>
+
+
+            <div class="search">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your books..."
+                    oninput="searchBooks()"
+                >
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- MY BOOKS -->
+
+        <section>
+
+
+            <div class="section-heading">
+
+                <h2>
+                    My Books
+                </h2>
+
+                <span class="view-all">
+                    View All →
+                </span>
+
+            </div>
+
+
+            <div
+                class="books"
+                id="booksContainer"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONTINUE READING -->
+
+        <section class="continue">
+
+            <div class="section-heading">
+
+                <h2>
+                    Continue Reading
+                </h2>
+
+            </div>
+
+
+            <div
+                class="reading-box"
+                id="continueBox"
+            >
+
+                <div class="reading-cover">
+                    📖
+                </div>
+
+
+                <div class="reading-info">
+
+                    <div class="subject">
+                        No book selected
+                    </div>
+
+                    <h2>
+                        Start your learning journey
+                    </h2>
+
+                    <p>
+                        Add a textbook to your library
+                        and begin reading.
+                    </p>
+
+                    <button
+                        class="continue-btn"
+                        onclick="openBookModal()"
+                    >
+                        + Add Your First Book
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="recommendations">
+
+            <div class="section-heading">
+
+                <h2>
+                    Study Suggestions
+                </h2>
+
+            </div>
+
+
+            <div class="recommendation-grid">
+
+
+                <div class="recommendation">
+
+                    <div class="recommendation-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        Review Your Topics
+                    </h3>
+
+                    <p>
+                        Revisit concepts you found
+                        difficult in your previous sessions.
+                    </p>
+
+                    <button
+                        onclick="showMessage('Topic review')"
+                    >
+                        Review Now
+                    </button>
+
+                </div>
+
+
+                <div class="recommendation">
+
+                    <div class="recommendation-icon">
+                        ❓
+                    </div>
+
+                    <h3>
+                        Test Yourself
+                    </h3>
+
+                    <p>
+                        Take a quiz based on the
+                        textbook you're studying.
+                    </p>
+
+                    <button
+                        onclick="showMessage('Quiz')"
+                    >
+                        Start Quiz
+                    </button>
+
+                </div>
+
+
+                <div class="recommendation">
+
+                    <div class="recommendation-icon">
+                        🃏
+                    </div>
+
+                    <h3>
+                        Revise with Flashcards
+                    </h3>
+
+                    <p>
+                        Quickly revise important
+                        concepts and definitions.
+                    </p>
+
+                    <button
+                        onclick="showMessage('Flashcards')"
+                    >
+                        Open Flashcards
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         RIGHT SIDEBAR
+    ====================================================== -->
+
+    <aside class="right-sidebar">
+
+
+        <!-- PROFILE -->
+
+        <div class="profile-card">
+
+            <h3>
+                Your Learning Profile
+            </h3>
+
+
+            <div class="profile-top">
+
+                <div class="avatar">
+                    👤
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="profile-name"
+                        id="profileName"
+                    >
+                        Student
+                    </div>
+
+                    <div class="profile-class">
+                        Learner
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-stats">
+
+                <div>
+
+                    <strong>
+                        0
+                    </strong>
+
+                    <span>
+                        Quizzes
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        0%
+                    </strong>
+
+                    <span>
+                        Avg. Score
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        0
+                    </strong>
+
+                    <span>
+                        Streak
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- STRONG TOPICS -->
+
+        <div class="topic-card">
+
+            <div class="topic-title">
+                🟢 <strong>Strong Topics</strong>
+            </div>
+
+
+            <ul class="topic-list">
+
+                <li>
+
+                    <span>
+                        Complete quizzes to discover
+                    </span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- NEEDS IMPROVEMENT -->
+
+        <div class="topic-card">
+
+            <div class="topic-title">
+                🟠 <strong>Needs Improvement</strong>
+            </div>
+
+
+            <ul class="topic-list">
+
+                <li>
+
+                    <span>
+                        Your weak topics will appear here
+                    </span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- AI TOOLS -->
+
+        <div class="tools">
+
+            <h2>
+                AI Study Tools
+            </h2>
+
+
+            <div
+                class="tool"
+                onclick="showMessage('Summarize Chapter')"
+            >
+
+                <div class="tool-left">
+
+                    <span>📝</span>
+
+                    <span>
+                        Summarize Chapter
+                    </span>
+
+                </div>
+
+                <span>›</span>
+
+            </div>
+
+
+            <div
+                class="tool"
+                onclick="showMessage('Create Quiz')"
+            >
+
+                <div class="tool-left">
+
+                    <span>❓</span>
+
+                    <span>
+                        Create Quiz
+                    </span>
+
+                </div>
+
+                <span>›</span>
+
+            </div>
+
+
+            <div
+                class="tool"
+                onclick="showMessage('Flashcards')"
+            >
+
+                <div class="tool-left">
+
+                    <span>🃏</span>
+
+                    <span>
+                        Flashcards
+                    </span>
+
+                </div>
+
+                <span>›</span>
+
+            </div>
+
+
+            <div
+                class="tool"
+                onclick="showMessage('Translate')"
+            >
+
+                <div class="tool-left">
+
+                    <span>🌐</span>
+
+                    <span>
+                        Translate
+                    </span>
+
+                </div>
+
+                <span>›</span>
+
+            </div>
+
+
+            <div
+                class="tool"
+                onclick="showMessage('Read Aloud')"
+            >
+
+                <div class="tool-left">
+
+                    <span>🔊</span>
+
+                    <span>
+                        Read Aloud
+                    </span>
+
+                </div>
+
+                <span>›</span>
+
+            </div>
+
+
+            <div
+                class="tool"
+                onclick="showMessage('Explain Simply')"
+            >
+
+                <div class="tool-left">
+
+                    <span>💡</span>
+
+                    <span>
+                        Explain Simply
+                    </span>
+
+                </div>
+
+                <span>›</span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</div>
+
+
+
+<!-- =========================================================
+     ADD BOOK MODAL
+========================================================= -->
+
+<div class="modal" id="bookModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeBookModal()">×</button>
+        <h2>📄 Upload a Textbook PDF</h2>
+        <p class="modal-subtitle">Add a textbook by uploading its PDF. No manual book details needed.</p>
+
+        <label for="bookPdf">Choose textbook PDF</label>
+        <input type="file" id="bookPdf" accept="application/pdf,.pdf">
+        <p id="pdfFileName" style="font-size:12px;color:#80684a;margin-top:6px;">No PDF selected</p>
+        <button type="button" class="barcode-btn" id="previewPdfBtn" onclick="previewSelectedPdf()" style="display:none;margin-top:10px;">
+            📄 Preview Selected PDF
+        </button>
+        <button class="add-book-btn" onclick="saveBook()">Add PDF to Library</button>
+    </div>
+</div>
+
+<script>
+
+
+    /* ========================================================
+       BOOK DATA
+    ======================================================== */
+
+    let selectedPdf = null;
+    let selectedPdfUrl = null;
+
+    const pdfInput = document.getElementById("bookPdf");
+    pdfInput.addEventListener("change", function () {
+        const file = this.files[0];
+        selectedPdf = null;
+
+        if (selectedPdfUrl) {
+            URL.revokeObjectURL(selectedPdfUrl);
+            selectedPdfUrl = null;
+        }
+
+        if (!file) {
+            document.getElementById("pdfFileName").textContent = "No PDF selected";
+            document.getElementById("previewPdfBtn").style.display = "none";
+            return;
+        }
+
+        if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+            alert("Please choose a PDF file.");
+            this.value = "";
+            document.getElementById("pdfFileName").textContent = "No PDF selected";
+            document.getElementById("previewPdfBtn").style.display = "none";
+            return;
+        }
+
+        selectedPdf = file;
+        selectedPdfUrl = URL.createObjectURL(file);
+        document.getElementById("pdfFileName").textContent =
+            file.name + " (" + (file.size / (1024 * 1024)).toFixed(2) + " MB)";
+        document.getElementById("previewPdfBtn").style.display = "block";
+    });
+
+    function previewSelectedPdf() {
+        if (!selectedPdfUrl) {
+            alert("Please select a PDF first.");
+            return;
+        }
+        window.open(selectedPdfUrl, "_blank", "noopener");
+    }
+
+    let books =
+        JSON.parse(
+            localStorage.getItem("books")
+        ) || [];
+
+
+
+    /* ========================================================
+       DISPLAY BOOKS
+    ======================================================== */
+
+    function displayBooks(bookList = books) {
+
+        const container =
+            document.getElementById(
+                "booksContainer"
+            );
+
+
+        container.innerHTML = "";
+
+
+        /* EMPTY STATE */
+
+        if (bookList.length === 0) {
+
+            container.innerHTML = `
+
+                <div class="empty-library">
+
+                    <div class="empty-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        Your library is empty
+                    </h3>
+
+                    <p>
+                        Add your first textbook to
+                        begin your personalized
+                        learning journey.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="openBookModal()"
+                    >
+                        + Add Your First Book
+                    </button>
+
+                </div>
+
+            `;
+
+            updateStats();
+
+            return;
+        }
+
+
+        /* CREATE BOOK CARDS */
+
+        bookList.forEach(
+            (book, index) => {
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className =
+                    "book-card";
+
+
+                card.innerHTML = `
+
+                    <button
+                        class="delete-book"
+                        onclick="deleteBook(event, ${index})"
+                    >
+                        ×
+                    </button>
+
+                    <div class="book-cover">
+                        ${book.icon}
+                    </div>
+
+                    <div class="book-details">
+
+                        <h3>
+                            ${book.name}
+                        </h3>
+
+                        <div class="book-subject">
+                            ${book.board} •
+                            ${book.subject}
+                        </div>
+                        ${book.pdfName ? `<div class="book-subject">📄 PDF attached: ${book.pdfName}</div>` : ""}
+
+                        <div class="chapter-count">
+
+                            ${book.completed}
+                            /
+                            ${book.chapters}
+                            Chapters
+
+                        </div>
+
+                        <div class="bar">
+
+                            <div
+                                class="bar-fill"
+                                style="
+                                    width:
+                                    ${book.progress}%;
+                                "
+                            >
+                            </div>
+
+                        </div>
+
+                        <div class="percentage">
+
+                            <span>
+                                Progress
+                            </span>
+
+                            <strong>
+                                ${book.progress}%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                card.addEventListener(
+                    "click",
+                    function(event) {
+
+                        if (
+                            !event.target
+                            .classList
+                            .contains("delete-book")
+                        ) {
+
+                            openBook(index);
+
+                        }
+
+                    }
+                );
+
+
+                container.appendChild(card);
+
+            }
+        );
+
+
+        /* ADD BOOK CARD */
+
+        const addCard =
+            document.createElement("div");
+
+
+        addCard.className =
+            "add-book";
+
+
+        addCard.style.cssText = `
+
+            border: 1px dashed #c99e55;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            min-height: 200px;
+
+        `;
+
+
+        addCard.innerHTML = `
+
+            <div>
+
+                <div
+                    style="
+                        font-size:35px;
+                        margin-bottom:8px;
+                    "
+                >
+                    +
+                </div>
+
+                <strong>
+                    Add New Book
+                </strong>
+
+            </div>
+
+        `;
+
+
+        addCard.onclick =
+            openBookModal;
+
+
+        container.appendChild(addCard);
+
+
+        updateStats();
+
+    }
+
+
+
+    /* ========================================================
+       ADD BOOK MODAL
+    ======================================================== */
+
+    function openBookModal() {
+
+        document
+            .getElementById("bookModal")
+            .style.display = "flex";
+
+    }
+
+
+    function closeBookModal() {
+
+        document
+            .getElementById("bookModal")
+            .style.display = "none";
+
+    }
+
+
+
+    /* ========================================================
+       SAVE BOOK
+    ======================================================== */
+
+    function saveBook() {
+        if (!selectedPdf) {
+            alert("Please choose a textbook PDF first.");
+            return;
+        }
+
+        const fileName = selectedPdf.name.replace(/\\.pdf$/i, "");
+        const newBook = {
+            name: fileName,
+            subject: "Uploaded PDF",
+            board: "—",
+            chapters: 1,
+            completed: 0,
+            progress: 0,
+            pdfName: selectedPdf.name,
+            icon: getRandomBookIcon()
+        };
+
+        books.push(newBook);
+        localStorage.setItem("books", JSON.stringify(books));
+        closeBookModal();
+
+        pdfInput.value = "";
+        selectedPdf = null;
+        if (selectedPdfUrl) {
+            URL.revokeObjectURL(selectedPdfUrl);
+            selectedPdfUrl = null;
+        }
+        document.getElementById("pdfFileName").textContent = "No PDF selected";
+        document.getElementById("previewPdfBtn").style.display = "none";
+
+        displayBooks();
+        alert("📚 " + fileName + " has been added to your library!");
+    }
+
+    /* ========================================================
+       DELETE BOOK
+    ======================================================== */
+
+    function deleteBook(
+        event,
+        index
+    ) {
+
+        event.stopPropagation();
+
+
+        const book =
+            books[index];
+
+
+        const confirmDelete =
+            confirm(
+                "Remove " +
+                book.name +
+                " from your library?"
+            );
+
+
+        if (!confirmDelete) {
+
+            return;
+
+        }
+
+
+        books.splice(
+            index,
+            1
+        );
+
+
+        localStorage.setItem(
+            "books",
+            JSON.stringify(books)
+        );
+
+
+        displayBooks();
+
+    }
+
+
+
+    /* ========================================================
+       OPEN BOOK
+    ======================================================== */
+
+    function openBook(index) {
+
+        const book =
+            books[index];
+
+
+        document
+            .querySelector(".continue")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+        document
+            .getElementById("continueBox")
+            .innerHTML = `
+
+                <div class="reading-cover">
+
+                    ${book.icon}
+
+                </div>
+
+
+                <div class="reading-info">
+
+                    <div class="subject">
+
+                        ${book.board}
+                        •
+                        ${book.subject}
+
+                    </div>
+
+
+                    <h2>
+
+                        ${book.name}
+
+                    </h2>
+
+
+                    <p>
+
+                        ${book.completed}
+                        of
+                        ${book.chapters}
+                        chapters completed.
+
+                    </p>
+
+
+                    <div
+                        class="reading-progress"
+                    >
+
+                        <div class="bar">
+
+                            <div
+                                class="bar-fill"
+                                style="
+                                    width:
+                                    ${book.progress}%;
+                                "
+                            >
+                            </div>
+
+                        </div>
+
+
+                        <strong>
+
+                            ${book.progress}%
+
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        class="continue-btn"
+                        onclick="
+                            showMessage(
+                                'Opening ' +
+                                '${book.name}'
+                            )
+                        "
+                    >
+
+                        Continue Reading →
+
+                    </button>
+
+                </div>
+
+            `;
+
+    }
+
+
+
+    /* ========================================================
+       SEARCH
+    ======================================================== */
+
+    function searchBooks() {
+
+        const search =
+            document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+
+        const filtered =
+            books.filter(
+                book =>
+                    book.name
+                    .toLowerCase()
+                    .includes(search)
+                    ||
+                    book.subject
+                    .toLowerCase()
+                    .includes(search)
+            );
+
+
+        displayBooks(filtered);
+
+    }
+
+
+
+    /* ========================================================
+       UPDATE STATISTICS
+    ======================================================== */
+
+   function updateStats() {
+
+    const count = books.length;
+
+    document.getElementById("bookCount").textContent = count;
+
+    let average = 0;
+
+    if (count > 0) {
+
+        let totalProgress = 0;
+
+        books.forEach(book => {
+            totalProgress += book.progress;
+        });
+
+        average = Math.round(totalProgress / count);
+    }
+
+    const circle =
+        document.getElementById("overallProgress");
+
+    circle.textContent = average + "%";
+
+    circle.style.setProperty(
+        "--progress",
+        (average * 3.6) + "deg"
+    );
+}
+
+
+        
+
+
+    /* ========================================================
+       RANDOM BOOK ICON
+    ======================================================== */
+
+    function getRandomBookIcon() {
+
+        const icons = [
+
+            "📖",
+            "📕",
+            "📗",
+            "📘",
+            "📙",
+            "📚"
+
+        ];
+
+
+        return icons[
+            Math.floor(
+                Math.random()
+                *
+                icons.length
+            )
+        ];
+
+    }
+
+
+
+    /* ========================================================
+       BARCODE SCANNER
+    ======================================================== */
+
+    function scanBarcode() {
+
+        alert(
+
+            "📷 Barcode Scanner\n\n" +
+
+            "For the Technothon prototype, " +
+
+            "this button will later connect " +
+
+            "to the Raspberry Pi / camera " +
+
+            "barcode scanner."
+
+        );
+
+    }
+
+
+
+    /* ========================================================
+       AI TOOLS
+    ======================================================== */
+
+    function showMessage(feature) {
+
+        alert(
+
+            "✨ " +
+            feature +
+            "\n\n" +
+
+            "This feature will be connected " +
+
+            "to the AI Reading Assistant."
+
+        );
+
+    }
+
+
+
+    /* ========================================================
+       NAVIGATION
+    ======================================================== */
+
+    const navItems =
+        document
+        .querySelectorAll(
+            ".nav-item"
+        );
+
+
+    navItems.forEach(
+        item => {
+
+            item.addEventListener(
+                "click",
+                function() {
+
+                    navItems.forEach(
+                        nav => {
+
+                            nav.classList
+                                .remove(
+                                    "active"
+                                );
+
+                        }
+                    );
+
+
+                    this.classList.add(
+                        "active"
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+
+    /* ========================================================
+       LOAD DASHBOARD
+    ======================================================== */
+
+    displayBooks();
+
+</script>
+
+
+</body>
+
+</html>

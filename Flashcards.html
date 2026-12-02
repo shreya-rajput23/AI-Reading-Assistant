@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flashcards | AI Reading Assistant</title>
+
+<style>
+
+/* =====================================================
+   THEME
+===================================================== */
+
+:root {
+
+    --beige-bg: #F5EBD7;
+    --light-beige: #FFF9EC;
+    --beige: #EADCC1;
+
+    --yellow: #E8B83E;
+    --light-yellow: #F7E6A8;
+    --dark-yellow: #C99624;
+
+    --brown: #5A3E2B;
+    --dark-brown: #3D281C;
+    --medium-brown: #8A6548;
+
+    --border: #DCC8A5;
+
+}
+
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+}
+
+
+body {
+
+    background: var(--beige-bg);
+
+    color: var(--brown);
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+
+    height: 75px;
+
+    background: var(--light-beige);
+
+    border-bottom:
+        1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 40px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: var(--dark-brown);
+
+}
+
+
+.logo-icon {
+
+    width: 43px;
+    height: 43px;
+
+    background: var(--yellow);
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: var(--medium-brown);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.nav-links a:hover {
+
+    color: var(--dark-yellow);
+
+}
+
+
+.nav-links .active {
+
+    color: var(--dark-brown);
+
+}
+
+
+.profile-circle {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: var(--brown);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: bold;
+
+    border: 3px solid var(--light-yellow);
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+
+    max-width: 1450px;
+
+    margin: auto;
+
+    padding: 35px 45px 60px;
+
+}
+
+
+.page-header {
+
+    margin-bottom: 28px;
+
+}
+
+
+.page-header h1 {
+
+    font-size: 32px;
+
+    color: var(--dark-brown);
+
+    margin-bottom: 7px;
+
+}
+
+
+.page-header p {
+
+    color: var(--medium-brown);
+
+    font-size: 15px;
+
+}
+
+
+/* =====================================================
+   GENERATOR AREA
+===================================================== */
+
+.generator-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.35fr 1fr;
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.card {
+
+    background: var(--light-beige);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 4px 12px
+        rgba(80, 50, 20, 0.05);
+
+}
+
+
+.card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+}
+
+
+.card-header h2 {
+
+    font-size: 19px;
+
+    color: var(--dark-brown);
+
+}
+
+
+/* =====================================================
+   UPLOAD OPTIONS
+===================================================== */
+
+.source-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+
+}
+
+
+.source-option {
+
+    border:
+        1px solid var(--border);
+
+    background: var(--beige);
+
+    border-radius: 14px;
+
+    padding: 20px 12px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        0.2s ease;
+
+}
+
+
+.source-option:hover {
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        var(--dark-yellow);
+
+    background:
+        var(--light-yellow);
+
+}
+
+
+.source-icon {
+
+    width: 48px;
+    height: 48px;
+
+    background:
+        var(--light-yellow);
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin:
+        0 auto 10px;
+
+    font-size: 23px;
+
+}
+
+
+.source-option h3 {
+
+    font-size: 14px;
+
+    color: var(--brown);
+
+    margin-bottom: 5px;
+
+}
+
+
+.source-option p {
+
+    font-size: 10px;
+
+    color: var(--medium-brown);
+
+    line-height: 1.4;
+
+}
+
+
+.file-input {
+
+    display: none;
+
+}
+
+
+/* =====================================================
+   UPLOADED BOOK
+===================================================== */
+
+.selected-book {
+
+    display: none;
+
+    margin-top: 20px;
+
+    background: var(--beige);
+
+    border-radius: 13px;
+
+    padding: 15px;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.selected-book.show {
+
+    display: flex;
+
+}
+
+
+.book-cover {
+
+    width: 55px;
+    height: 70px;
+
+    background: var(--yellow);
+
+    border-radius: 7px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 25px;
+
+}
+
+
+.book-info {
+
+    flex: 1;
+
+}
+
+
+.book-info h3 {
+
+    font-size: 14px;
+
+    color: var(--brown);
+
+    margin-bottom: 5px;
+
+}
+
+
+.book-info p {
+
+    font-size: 11px;
+
+    color: var(--medium-brown);
+
+}
+
+
+.remove-book {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--medium-brown);
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+}
+
+
+/* =====================================================
+   SCAN AREA
+===================================================== */
+
+.scan-area {
+
+    display: none;
+
+    margin-top: 20px;
+
+    background: var(--beige);
+
+    border-radius: 14px;
+
+    padding: 25px;
+
+    text-align: center;
+
+}
+
+
+.scan-area.show {
+
+    display: block;
+
+}
+
+
+.scan-icon {
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.scan-area h3 {
+
+    color: var(--dark-brown);
+
+    font-size: 16px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.scan-area p {
+
+    color: var(--medium-brown);
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.scan-button {
+
+    border: none;
+
+    background: var(--brown);
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   GENERATION SETTINGS
+===================================================== */
+
+.settings-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+
+}
+
+
+.form-group {
+
+    margin-bottom: 15px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    color: var(--brown);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+
+}
+
+
+.form-group select {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border:
+        1px solid var(--border);
+
+    background: var(--light-beige);
+
+    color: var(--brown);
+
+    border-radius: 9px;
+
+    outline: none;
+
+}
+
+
+.full-width {
+
+    grid-column:
+        1 / -1;
+
+}
+
+
+.generate-button {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--brown);
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    margin-top: 5px;
+
+}
+
+
+.generate-button:hover {
+
+    background:
+        var(--dark-brown);
+
+}
+
+
+/* =====================================================
+   BOOK LIBRARY
+===================================================== */
+
+.book-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.my-book {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    background: var(--beige);
+
+    border-radius: 12px;
+
+    padding: 12px;
+
+    cursor: pointer;
+
+    border:
+        1px solid transparent;
+
+}
+
+
+.my-book:hover {
+
+    border-color:
+        var(--dark-yellow);
+
+    background:
+        var(--light-yellow);
+
+}
+
+
+.small-cover {
+
+    width: 42px;
+    height: 52px;
+
+    background: var(--yellow);
+
+    border-radius: 6px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+
+}
+
+
+.my-book-info {
+
+    flex: 1;
+
+}
+
+
+.my-book-info h3 {
+
+    font-size: 13px;
+
+    color: var(--brown);
+
+    margin-bottom: 4px;
+
+}
+
+
+.my-book-info p {
+
+    font-size: 10px;
+
+    color: var(--medium-brown);
+
+}
+
+
+.select-book {
+
+    border: none;
+
+    background: var(--yellow);
+
+    color: var(--dark-brown);
+
+    padding: 7px 10px;
+
+    border-radius: 7px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
+   EMPTY FLASHCARD STATE
+===================================================== */
+
+.empty-card {
+
+    text-align: center;
+
+    padding:
+        55px 25px;
+
+}
+
+
+.empty-icon {
+
+    width: 75px;
+    height: 75px;
+
+    background: var(--light-yellow);
+
+    border-radius: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin:
+        0 auto 18px;
+
+    font-size: 35px;
+
+}
+
+
+.empty-card h2 {
+
+    color: var(--dark-brown);
+
+    font-size: 21px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.empty-card p {
+
+    color: var(--medium-brown);
+
+    font-size: 13px;
+
+    max-width: 550px;
+
+    margin: auto;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   FLASHCARD AREA
+===================================================== */
+
+.flashcard-section {
+
+    display: none;
+
+}
+
+
+.flashcard-section.show {
+
+    display: block;
+
+}
+
+
+.flashcard-container {
+
+    max-width: 750px;
+
+    margin:
+        0 auto 25px;
+
+    perspective:
+        1000px;
+
+}
+
+
+.flashcard {
+
+    min-height: 330px;
+
+    background: var(--light-beige);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 45px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 20px
+        rgba(80, 50, 20, 0.08);
+
+}
+
+
+.flashcard-content {
+
+    max-width: 600px;
+
+}
+
+
+.card-label {
+
+    display: inline-block;
+
+    background: var(--light-yellow);
+
+    color: var(--brown);
+
+    padding: 6px 11px;
+
+    border-radius: 7px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    margin-bottom: 18px;
+
+}
+
+
+.flashcard h2 {
+
+    color: var(--dark-brown);
+
+    font-size: 25px;
+
+    line-height: 1.5;
+
+}
+
+
+.flashcard p {
+
+    color: var(--medium-brown);
+
+    font-size: 13px;
+
+    margin-top: 15px;
+
+}
+
+
+.flashcard-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+}
+
+
+.flashcard-button {
+
+    border: none;
+
+    padding: 11px 18px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+
+.previous-card {
+
+    background: var(--beige);
+
+    color: var(--brown);
+
+}
+
+
+.next-card {
+
+    background: var(--brown);
+
+    color: white;
+
+}
+
+
+.known-card {
+
+    background: var(--yellow);
+
+    color: var(--dark-brown);
+
+}
+
+
+.flash-progress {
+
+    max-width: 750px;
+
+    margin:
+        0 auto 15px;
+
+}
+
+
+.flash-progress-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+
+    color: var(--medium-brown);
+
+}
+
+
+.progress-bar {
+
+    height: 8px;
+
+    background: var(--beige);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+
+.progress-fill {
+
+    height: 100%;
+
+    background: var(--yellow);
+
+    border-radius: 10px;
+
+}
+
+
+/* =====================================================
+   AI INFO
+===================================================== */
+
+.ai-info {
+
+    background:
+        var(--light-yellow);
+
+    border:
+        1px solid #DFC477;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+}
+
+
+.ai-info h2 {
+
+    color: var(--dark-brown);
+
+    font-size: 17px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.ai-info p {
+
+    color: #735437;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1000px) {
+
+    .generator-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+@media(max-width:700px) {
+
+    .navbar {
+
+        padding: 0 20px;
+
+    }
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+    .main {
+
+        padding:
+            25px 20px 50px;
+
+    }
+
+    .source-options {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .settings-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .full-width {
+
+        grid-column:
+            auto;
+
+    }
+
+    .flashcard {
+
+        min-height: 280px;
+
+        padding: 25px;
+
+    }
+
+    .flashcard h2 {
+
+        font-size: 20px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+```
+<div class="logo">
+
+    <div class="logo-icon">
+        📖
+    </div>
+
+    AI Reading Assistant
+
+</div>
+
+
+<div class="nav-links">
+
+    <a href="index.html">
+        Dashboard
+    </a>
+
+    <a href="My_Books.html">
+        My Books
+    </a>
+
+    <a href="Study_Planner.html">
+        Study Planner
+    </a>
+
+    <a href="Flashcards.html" class="active">
+        Flashcards
+    </a>
+
+</div>
+
+
+<div class="profile-circle">
+    S
+</div>
+```
+
+</nav>
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+<div class="page-header">
+
+```
+<h1>
+    AI Flashcards
+</h1>
+
+<p>
+    Upload or scan a book and let AI create
+    personalized flashcards for you.
+</p>
+```
+
+</div>
+
+<!-- =====================================================
+     GENERATOR
+===================================================== -->
+
+<div class="generator-grid">
+
+<!-- =====================================================
+     BOOK SOURCE
+===================================================== -->
+
+<section class="card">
+
+```
+<div class="card-header">
+
+    <h2>
+        📚 Choose Your Book
+    </h2>
+
+</div>
+
+
+<div class="source-options">
+
+
+    <!-- UPLOAD -->
+
+    <label
+        class="source-option"
+        for="bookUpload">
+
+        <div class="source-icon">
+            📤
+        </div>
+
+        <h3>
+            Upload Book
+        </h3>
+
+        <p>
+            Upload PDF or EPUB
+            from your device.
+        </p>
+
+    </label>
+
+
+    <input
+        type="file"
+        id="bookUpload"
+        class="file-input"
+        accept=".pdf,.epub"
+        onchange="handleUpload(event)"
+    >
+
+
+
+    <!-- SCAN -->
+
+    <div
+        class="source-option"
+        onclick="openScan()">
+
+        <div class="source-icon">
+            📷
+        </div>
+
+        <h3>
+            Scan Book
+        </h3>
+
+        <p>
+            Scan pages using
+            your camera.
+        </p>
+
+    </div>
+
+
+
+    <!-- EXISTING -->
+
+    <div
+        class="source-option"
+        onclick="scrollToBooks()">
+
+        <div class="source-icon">
+            📖
+        </div>
+
+        <h3>
+            My Books
+        </h3>
+
+        <p>
+            Choose a book already
+            added to your library.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- SELECTED BOOK -->
+
+<div
+    class="selected-book"
+    id="selectedBook">
+
+
+    <div class="book-cover">
+        📕
+    </div>
+
+
+    <div class="book-info">
+
+        <h3 id="selectedBookName">
+            Book Selected
+        </h3>
+
+        <p id="selectedBookInfo">
+            Ready to generate flashcards
+        </p>
+
+    </div>
+
+
+    <button
+        class="remove-book"
+        onclick="removeBook()">
+
+        ✕
+
+    </button>
+
+</div>
+
+
+
+<!-- SCAN -->
+
+<div
+    class="scan-area"
+    id="scanArea">
+
+    <div class="scan-icon">
+        📷
+    </div>
+
+    <h3>
+        Scan Book Pages
+    </h3>
+
+    <p>
+        Use your device camera to capture
+        pages and extract their content.
+    </p>
+
+    <button
+        class="scan-button"
+        onclick="startCamera()">
+
+        Start Scanning
+
+    </button>
+
+</div>
+```
+
+</section>
+
+<!-- =====================================================
+     GENERATION SETTINGS
+===================================================== -->
+
+<section class="card">
+
+```
+<div class="card-header">
+
+    <h2>
+        ⚙️ Flashcard Settings
+    </h2>
+
+</div>
+
+
+<div class="settings-grid">
+
+
+    <div class="form-group">
+
+        <label>
+            Number of Cards
+        </label>
+
+        <select id="cardCount">
+
+            <option value="5">
+                5 Cards
+            </option>
+
+            <option value="10" selected>
+                10 Cards
+            </option>
+
+            <option value="20">
+                20 Cards
+            </option>
+
+            <option value="30">
+                30 Cards
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <div class="form-group">
+
+        <label>
+            Difficulty
+        </label>
+
+        <select id="difficulty">
+
+            <option>
+                Easy
+            </option>
+
+            <option selected>
+                Medium
+            </option>
+
+            <option>
+                Hard
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <div class="form-group full-width">
+
+        <label>
+            Content
+        </label>
+
+        <select id="contentType">
+
+            <option>
+                Entire Book
+            </option>
+
+            <option>
+                Current Chapter
+            </option>
+
+            <option>
+                Important Concepts
+            </option>
+
+            <option>
+                Definitions
+            </option>
+
+            <option>
+                Formulas
+            </option>
+
+        </select>
+
+    </div>
+
+
+</div>
+
+
+<button
+    class="generate-button"
+    onclick="generateFlashcards()">
+
+    ✨ Generate AI Flashcards
+
+</button>
+```
+
+</section>
+
+</div>
+
+<!-- =====================================================
+     MY BOOKS
+===================================================== -->
+
+<section
+    class="card"
+    id="myBooksSection">
+
+```
+<div class="card-header">
+
+    <h2>
+        📖 Select From My Books
+    </h2>
+
+</div>
+
+
+<div class="book-list">
+
+
+    <div
+        class="my-book"
+        onclick="selectExistingBook('Database Management Systems')">
+
+        <div class="small-cover">
+            📘
+        </div>
+
+        <div class="my-book-info">
+
+            <h3>
+                Database Management Systems
+            </h3>
+
+            <p>
+                8 chapters • 124 pages
+            </p>
+
+        </div>
+
+        <button
+            class="select-book">
+
+            Select
+
+        </button>
+
+    </div>
+
+
+
+    <div
+        class="my-book"
+        onclick="selectExistingBook('Computer Networks')">
+
+        <div class="small-cover">
+            📗
+        </div>
+
+        <div class="my-book-info">
+
+            <h3>
+                Computer Networks
+            </h3>
+
+            <p>
+                7 chapters • 98 pages
+            </p>
+
+        </div>
+
+        <button
+            class="select-book">
+
+            Select
+
+        </button>
+
+    </div>
+
+
+
+    <div
+        class="my-book"
+        onclick="selectExistingBook('Programming in C++')">
+
+        <div class="small-cover">
+            📙
+        </div>
+
+        <div class="my-book-info">
+
+            <h3>
+                Programming in C++
+            </h3>
+
+            <p>
+                10 chapters • 156 pages
+            </p>
+
+        </div>
+
+        <button
+            class="select-book">
+
+            Select
+
+        </button>
+
+    </div>
+
+
+</div>
+```
+
+</section>
+
+<br>
+
+<!-- =====================================================
+     EMPTY STATE
+===================================================== -->
+
+<section
+    class="card empty-card"
+    id="emptyFlashcards">
+
+```
+<div class="empty-icon">
+    🃏
+</div>
+
+
+<h2>
+    No Flashcards Yet
+</h2>
+
+
+<p>
+
+    Your flashcards will appear here after
+    you select a book and click
+    <strong>Generate AI Flashcards</strong>.
+
+    The AI will create questions and answers
+    based specifically on the content of
+    your selected book.
+
+</p>
+```
+
+</section>
+
+<!-- =====================================================
+     FLASHCARD SECTION
+===================================================== -->
+
+<section
+    class="flashcard-section"
+    id="flashcardSection">
+
+```
+<div class="card">
+
+    <div class="card-header">
+
+        <h2>
+            🃏 Your AI Flashcards
+        </h2>
+
+    </div>
+
+
+    <div class="flash-progress">
+
+        <div class="flash-progress-top">
+
+            <span id="cardNumber">
+                Card 1 of 10
+            </span>
+
+            <span id="knownCount">
+                0 Known
+            </span>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="flashProgress"
+                style="width:10%">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="flashcard-container">
+
+
+        <div
+            class="flashcard"
+            id="flashcard"
+            onclick="flipCard()">
+
+
+            <div
+                class="flashcard-content"
+                id="flashcardContent">
+
+                <span class="card-label">
+                    QUESTION
+                </span>
+
+                <h2 id="flashQuestion">
+                    What is a database?
+                </h2>
+
+                <p>
+                    Click the card to reveal
+                    the answer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="flashcard-controls">
+
+
+        <button
+            class="flashcard-button previous-card"
+            onclick="previousCard()">
+
+            ← Previous
+
+        </button>
+
+
+        <button
+            class="flashcard-button known-card"
+            onclick="markKnown()">
+
+            ✓ I Know This
+
+        </button>
+
+
+        <button
+            class="flashcard-button next-card"
+            onclick="nextCard()">
+
+            Next →
+
+        </button>
+
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- =====================================================
+     AI INFORMATION
+===================================================== -->
+
+<section class="ai-info">
+
+```
+<h2>
+    ✨ How AI Flashcards Work
+</h2>
+
+<p>
+
+    Select a book, choose the chapter or type
+    of content you want to revise, and the AI
+    will analyse the selected material to
+    generate useful question-and-answer
+    flashcards. You can then review them,
+    mark cards you know, and revisit difficult
+    concepts later.
+
+</p>
+```
+
+</section>
+
+</main>
+
+<script>
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let selectedBook =
+    null;
+
+
+let currentCard =
+    0;
+
+
+let showingAnswer =
+    false;
+
+
+let knownCards =
+    0;
+
+
+let flashcards =
+    [];
+
+
+
+/* =====================================================
+   FILE UPLOAD
+===================================================== */
+
+function handleUpload(event) {
+
+    const file =
+        event.target.files[0];
+
+
+    if (!file)
+        return;
+
+
+    selectedBook =
+        file.name;
+
+
+    document.getElementById(
+        "selectedBookName"
+    ).innerText =
+        file.name;
+
+
+    document.getElementById(
+        "selectedBookInfo"
+    ).innerText =
+
+        "Uploaded successfully • Ready for AI";
+
+
+    document.getElementById(
+        "selectedBook"
+    ).classList.add(
+        "show"
+    );
+
+
+    alert(
+        "Book uploaded successfully! 📚\n\nNow choose your settings and click Generate AI Flashcards."
+    );
+
+}
+
+
+
+/* =====================================================
+   SELECT EXISTING BOOK
+===================================================== */
+
+function selectExistingBook(name) {
+
+    selectedBook =
+        name;
+
+
+    document.getElementById(
+        "selectedBookName"
+    ).innerText =
+        name;
+
+
+    document.getElementById(
+        "selectedBookInfo"
+    ).innerText =
+        "Selected from My Books • Ready for AI";
+
+
+    document.getElementById(
+        "selectedBook"
+    ).classList.add(
+        "show"
+    );
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+
+/* =====================================================
+   REMOVE BOOK
+===================================================== */
+
+function removeBook() {
+
+    selectedBook =
+        null;
+
+
+    document.getElementById(
+        "selectedBook"
+    ).classList.remove(
+        "show"
+    );
+
+
+    document.getElementById(
+        "bookUpload"
+    ).value =
+        "";
+
+}
+
+
+
+/* =====================================================
+   SCAN
+===================================================== */
+
+function openScan() {
+
+    document.getElementById(
+        "scanArea"
+    ).classList.toggle(
+        "show"
+    );
+
+}
+
+
+
+function startCamera() {
+
+    alert(
+
+        "📷 Camera scanning will be connected to the backend here.\n\n" +
+
+        "The scanned pages can then be converted to text using OCR and sent to the AI flashcard generator."
+
+    );
+
+}
+
+
+
+/* =====================================================
+   SCROLL TO BOOKS
+===================================================== */
+
+function scrollToBooks() {
+
+    document.getElementById(
+        "myBooksSection"
+    ).scrollIntoView({
+
+        behavior:
+            "smooth"
+
+    });
+
+}
+
+
+
+/* =====================================================
+   GENERATE FLASHCARDS
+===================================================== */
+
+function generateFlashcards() {
+
+    if (
+        !selectedBook
+    ) {
+
+        alert(
+
+            "📚 Please select or upload a book first."
+
+        );
+
+        return;
+
+    }
+
+
+    const count =
+        Number(
+            document.getElementById(
+                "cardCount"
+            ).value
+        );
+
+
+    const difficulty =
+        document.getElementById(
+            "difficulty"
+        ).value;
+
+
+    const content =
+        document.getElementById(
+            "contentType"
+        ).value;
+
+
+    /*
+        DEMO FLASHCARDS.
+
+        Later these will be replaced
+        by the AI backend response.
+    */
+
+    flashcards =
+        createDemoCards(
+            count,
+            difficulty,
+            content
+        );
+
+
+    currentCard =
+        0;
+
+
+    knownCards =
+        0;
+
+
+    showingAnswer =
+        false;
+
+
+    document.getElementById(
+        "emptyFlashcards"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "flashcardSection"
+    ).classList.add(
+        "show"
+    );
+
+
+    renderFlashcard();
+
+
+    document.getElementById(
+        "flashcardSection"
+    ).scrollIntoView({
+
+        behavior:
+            "smooth"
+
+    });
+
+}
+
+
+
+/* =====================================================
+   DEMO CARD GENERATOR
+===================================================== */
+
+function createDemoCards(
+    count,
+    difficulty,
+    content
+) {
+
+    const templates = [
+
+        {
+            q:
+                "What is the main concept discussed in this section?",
+
+            a:
+                "The main concept is generated by analysing the selected content from your book."
+        },
+
+        {
+            q:
+                "What is an important definition from this topic?",
+
+            a:
+                "The AI will extract an important definition directly from the selected book content."
+        },
+
+        {
+            q:
+                "Why is this concept important?",
+
+            a:
+                "This concept is important because it helps understand the underlying topic and its practical applications."
+        },
+
+        {
+            q:
+                "What are the key points to remember?",
+
+            a:
+                "The key points are identified automatically by analysing the important information in your selected material."
+        },
+
+        {
+            q:
+                "Can you explain this concept in simple words?",
+
+            a:
+                "The AI can simplify the concept into an easy-to-understand explanation for revision."
+        },
+
+        {
+            q:
+                "What is an example related to this topic?",
+
+            a:
+                "The AI will generate a relevant example based on the content of the selected book."
+        },
+
+        {
+            q:
+                "What is the difference between two related concepts?",
+
+            a:
+                "The AI will compare the related concepts and highlight their important differences."
+        },
+
+        {
+            q:
+                "What should you remember before an exam?",
+
+            a:
+                "Focus on definitions, important concepts, examples, relationships and frequently tested information."
+        },
+
+        {
+            q:
+                "What is a commonly tested concept from this topic?",
+
+            a:
+                "The AI will identify potentially important exam concepts from the selected material."
+        },
+
+        {
+            q:
+                "How can this concept be applied?",
+
+            a:
+                "The AI will provide a practical application based on the selected book content."
+        }
+
+    ];
+
+
+    return templates.slice(
+        0,
+        Math.min(
+            count,
+            templates.length
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   RENDER FLASHCARD
+===================================================== */
+
+function renderFlashcard() {
+
+    if (
+        flashcards.length === 0
+    )
+        return;
+
+
+    const card =
+        flashcards[
+            currentCard
+        ];
+
+
+    showingAnswer =
+        false;
+
+
+    document.getElementById(
+        "flashQuestion"
+    ).innerText =
+        card.q;
+
+
+    document.getElementById(
+        "flashcardContent"
+    ).querySelector(
+        ".card-label"
+    ).innerText =
+        "QUESTION";
+
+
+    document.getElementById(
+        "flashcardContent"
+    ).querySelector(
+        "p"
+    ).innerText =
+        "Click the card to reveal the answer.";
+
+
+    document.getElementById(
+        "cardNumber"
+    ).innerText =
+
+        "Card " +
+
+        (currentCard + 1) +
+
+        " of " +
+
+        flashcards.length;
+
+
+    const progress =
+        (
+            (currentCard + 1)
+            /
+            flashcards.length
+        ) * 100;
+
+
+    document.getElementById(
+        "flashProgress"
+    ).style.width =
+        progress + "%";
+
+
+    document.getElementById(
+        "knownCount"
+    ).innerText =
+
+        knownCards +
+
+        " Known";
+
+}
+
+
+
+/* =====================================================
+   FLIP CARD
+===================================================== */
+
+function flipCard() {
+
+    if (
+        flashcards.length === 0
+    )
+        return;
+
+
+    const card =
+        flashcards[
+            currentCard
+        ];
+
+
+    showingAnswer =
+        !showingAnswer;
+
+
+    if (
+        showingAnswer
+    ) {
+
+        document.getElementById(
+            "flashcardContent"
+        ).querySelector(
+            ".card-label"
+        ).innerText =
+            "ANSWER";
+
+
+        document.getElementById(
+            "flashQuestion"
+        ).innerText =
+            card.a;
+
+
+        document.getElementById(
+            "flashcardContent"
+        ).querySelector(
+            "p"
+        ).innerText =
+            "Click the card to see the question.";
+
+    }
+
+    else {
+
+        document.getElementById(
+            "flashcardContent"
+        ).querySelector(
+            ".card-label"
+        ).innerText =
+            "QUESTION";
+
+
+        document.getElementById(
+            "flashQuestion"
+        ).innerText =
+            card.q;
+
+
+        document.getElementById(
+            "flashcardContent"
+        ).querySelector(
+            "p"
+        ).innerText =
+            "Click the card to reveal the answer.";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   NEXT CARD
+===================================================== */
+
+function nextCard() {
+
+    if (
+        currentCard <
+        flashcards.length - 1
+    ) {
+
+        currentCard++;
+
+        renderFlashcard();
+
+    }
+
+    else {
+
+        alert(
+
+            "🎉 You reached the end of your flashcards!\n\n" +
+
+            "Great job reviewing your material."
+
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   PREVIOUS CARD
+===================================================== */
+
+function previousCard() {
+
+    if (
+        currentCard > 0
+    ) {
+
+        currentCard--;
+
+        renderFlashcard();
+
+    }
+
+}
+
+
+
+/* =====================================================
+   MARK KNOWN
+===================================================== */
+
+function markKnown() {
+
+    if (
+        flashcards.length === 0
+    )
+        return;
+
+
+    knownCards++;
+
+
+    document.getElementById(
+        "knownCount"
+    ).innerText =
+
+        knownCards +
+
+        " Known";
+
+
+    if (
+        currentCard <
+        flashcards.length - 1
+    ) {
+
+        currentCard++;
+
+        renderFlashcard();
+
+    }
+
+    else {
+
+        alert(
+
+            "🏆 Flashcard session completed!\n\n" +
+
+            "You marked " +
+
+            knownCards +
+
+            " card(s) as known."
+
+        );
+
+    }
+
+}
+
+
+</script>
+
+</body>
+
+</html>
